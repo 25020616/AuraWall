@@ -241,9 +241,71 @@ main { padding-block: 30px 44px; display: grid; gap: 28px; }
 @keyframes sf2 { 0%,100% { transform: translateY(0) rotate(3.8deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
 @keyframes sf3 { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(7px) rotate(2deg); } }
 
-/* 4 KPI Fact Cards */
+/* 4 KPI Fact Cards — Whole-Frame Zero-G Choreographed Float! */
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
-.fact { padding: 18px 20px; position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 6px; }
+.fact {
+  padding: 18px 20px; position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 6px;
+  will-change: transform;
+  animation: frame-float-a 7.6s ease-in-out infinite;
+}
+.facts .fact:nth-child(2) { animation-name: frame-float-b; animation-duration: 8.8s; animation-delay: -2.1s; }
+.facts .fact:nth-child(3) { animation-name: frame-float-c; animation-duration: 8.1s; animation-delay: -4.3s; }
+.facts .fact:nth-child(4) { animation-name: frame-float-d; animation-duration: 9.3s; animation-delay: -6.2s; }
+.fact:hover { animation-play-state: paused; translate: 0 -5px; box-shadow: 0 16px 34px #1d438c40; }
+
+.hero-actions .button { animation: btn-float 6.6s ease-in-out infinite; will-change: transform; }
+.hero-actions .button:nth-child(2) { animation-duration: 7.7s; animation-delay: -2.6s; }
+.hero-actions .button:hover { animation-play-state: paused; }
+
+.showcase { animation: panel-float-wide 12.6s ease-in-out infinite -2s; will-change: transform; }
+.feat-card { animation: frame-float-a 9.4s ease-in-out infinite; will-change: transform; }
+.feature-grid .feat-card:nth-child(2) { animation-name: frame-float-b; animation-duration: 10.6s; animation-delay: -2.4s; }
+.feature-grid .feat-card:nth-child(3) { animation-name: frame-float-c; animation-duration: 9.8s; animation-delay: -4.6s; }
+.feature-grid .feat-card:nth-child(4) { animation-name: frame-float-d; animation-duration: 11.2s; animation-delay: -1.5s; }
+.feature-grid .feat-card:nth-child(5) { animation-name: frame-float-a; animation-duration: 10.1s; animation-delay: -5.2s; }
+.feature-grid .feat-card:nth-child(6) { animation-name: frame-float-b; animation-duration: 10.9s; animation-delay: -3.3s; }
+.two-col .panel { animation: panel-float-a 11.2s ease-in-out infinite; will-change: transform; }
+.two-col .panel:nth-child(2) { animation-name: panel-float-b; animation-duration: 12.4s; animation-delay: -3.8s; }
+.showcase:hover, .feat-card:hover, .two-col .panel:hover { animation-play-state: paused; }
+
+@keyframes frame-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.35deg); }
+  35% { transform: translate3d(2px, -5.5px, 0) rotate(.45deg); }
+  70% { transform: translate3d(-1.5px, 3px, 0) rotate(-.3deg); }
+}
+@keyframes frame-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(.35deg); }
+  38% { transform: translate3d(-2px, -5px, 0) rotate(-.45deg); }
+  72% { transform: translate3d(2px, 3.5px, 0) rotate(.38deg); }
+}
+@keyframes frame-float-c {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.25deg); }
+  33% { transform: translate3d(1.8px, 3.5px, 0) rotate(.4deg); }
+  68% { transform: translate3d(-2px, -5.5px, 0) rotate(-.4deg); }
+}
+@keyframes frame-float-d {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(.3deg); }
+  40% { transform: translate3d(-1.8px, -4.5px, 0) rotate(.42deg); }
+  75% { transform: translate3d(1.6px, 3px, 0) rotate(-.42deg); }
+}
+@keyframes btn-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.3deg); }
+  50% { transform: translate3d(0, -3.5px, 0) rotate(.35deg); }
+}
+@keyframes panel-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.14deg); }
+  45% { transform: translate3d(1.5px, -4.5px, 0) rotate(.18deg); }
+  78% { transform: translate3d(-1px, 2.5px, 0) rotate(-.12deg); }
+}
+@keyframes panel-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(.14deg); }
+  42% { transform: translate3d(-1.5px, -4px, 0) rotate(-.16deg); }
+  76% { transform: translate3d(1.2px, 3px, 0) rotate(.12deg); }
+}
+@keyframes panel-float-wide {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4.5px, 0); }
+}
 .fact-primary {
   background: linear-gradient(142deg, #223a63, #192b4b 65%, #162237);
   border-color: #93b9fc65; color: #eaf2ff;
@@ -275,7 +337,7 @@ main { padding-block: 30px 44px; display: grid; gap: 28px; }
   65% { transform: translate3d(-1.5px, 2.5px, 0) rotate(-.45deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .float-text, .sticker, .fact-val { animation: none !important; }
+  .float-text, .sticker, .fact-val, .fact, .hero-actions .button, .showcase, .feat-card, .two-col .panel { animation: none !important; }
 }
 .fact-note { font-size: .75rem; color: var(--muted); }
 .fact-primary .fact-note { color: #bdd3f4; }
