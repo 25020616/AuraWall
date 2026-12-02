@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e18">
+  <title>AuraWall — Ultra-Light Direct3D 11 Live Wallpaper Engine for Windows</title>
+  <meta name="description" content="Next-gen Windows live wallpaper engine by Gia Huy: ~13 MB RAM, Zero-VRAM Game Mode Freeze (video turns into 0% GPU static image in games), automatic AMD CAS sharpening below 2K, and hover-to-play previews.">
+  <link rel="canonical" href="https://aurawallpaper.giahuydevtrai.online/">
+  <link rel="alternate" hreflang="en" href="https://aurawallpaper.giahuydevtrai.online/">
+  <link rel="alternate" hreflang="vi" href="https://aurawallpaper.giahuydevtrai.online/vi.html">
+  <meta property="og:title" content="AuraWall — Ultra-Light Live Wallpaper Engine for Windows">
+  <meta property="og:description" content="13 MB RAM, 0% GPU Zero-VRAM Game Mode Freeze, real-time AMD CAS sharpening for <2K media, and hover-to-play video previews.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aurawallpaper.giahuydevtrai.online/">
+  <meta property="og:image" content="https://aurawallpaper.giahuydevtrai.online/assets/aurawall-dark.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap chrome">
+    <div class="chrome-top">
+      <div class="chrome-left">
+        <a class="brand" href="#overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </span>
+          <span>AuraWall <i>Studio</i></span>
+        </a>
+        <span class="divider-v"></span>
+        <a class="portfolio-chip" href="https://giahuydevtrai.online/">← Gia Huy Portfolio</a>
+      </div>
+      <div class="chrome-right">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page">EN</a>
+          <a href="vi.html">VI</a>
+        </nav>
+        <button type="button" class="button button-icon" id="btnTheme" title="Toggle Dark / Light theme">◐</button>
+        <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">GitHub</a>
+        <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Download ZIP</a>
+      </div>
+    </div>
+    <div class="chrome-bottom">
+      <nav class="main-nav" id="siteNav">
+        <span class="selected-pill" id="selPill" aria-hidden="true"></span>
+        <span class="ghost-pill" id="ghostPill" aria-hidden="true"></span>
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#setup">Setup</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <span class="status-pill"><span class="dot"></span>Windows 11 24H2 / 10 x64 · 483 KB Portable</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="overview" class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>AURAWALL / DIRECT3D 11 LIVE WALLPAPER ENGINE</p>
+          <h1>Live wallpapers, <em><span class="float-text">ultra-light &amp; razor-sharp.</span></em></h1>
+          <p class="hero-desc">
+            A native Direct3D 11 + Media Foundation wallpaper engine built to beat bloated live wallpaper apps.
+            Uses ~13 MB RAM, freezes videos into a crisp 0% GPU / 0 MB VRAM static image while gaming, auto-sharpens any video or image below 2K with AMD FidelityFX CAS, and previews videos on hover.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Download for Windows x64</a>
+            <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">Browse Source on GitHub ↗</a>
+          </div>
+          <p class="build-meta">Portable ZIP · 483 KB · Build December 2, 2026 · MIT Open Source</p>
+        </div>
+
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker lit s1">⚡ 0% GPU Game Freeze</span>
+          <span class="sticker s2">✦ AMD CAS Auto &lt;2K</span>
+          <span class="sticker s3"><span class="dot"></span>~13.1 MB RAM</span>
+          <span class="sticker s4">▶ Hover Video Preview</span>
+          <span class="sticker s5">&gt;_ Direct3D 11 · Win11 24H2</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts">
+      <article class="bento fact fact-primary">
+        <span class="fact-label">Background RAM</span>
+        <strong class="fact-val">~13 MB</strong>
+        <span class="fact-note">Two-process architecture · Closing Studio frees 100% UI RAM</span>
+      </article>
+      <article class="bento fact">
+        <span class="fact-label">Game Mode Impact</span>
+        <strong class="fact-val">0% GPU</strong>
+        <span class="fact-note">Zero-VRAM static freeze frame · Resumes at exact second</span>
+      </article>
+      <article class="bento fact">
+        <span class="fact-label">Auto-Sharpen (&lt;2K)</span>
+        <strong class="fact-val">AMD CAS</strong>
+        <span class="fact-note">Real-time 60 FPS GPU sharpening + Catmull-Rom Bicubic</span>
+      </article>
+      <article class="bento fact">
+        <span class="fact-label">Portable Size</span>
+        <strong class="fact-val">483 KB</strong>
+        <span class="fact-note">Zero installer · No Electron · Hardware DXVA decoding</span>
+      </article>
+    </section>
+
+    <section class="bento showcase">
+      <div class="showcase-bar">
+        <div>
+          <span class="eyebrow" style="margin:0;"><span class="dot"></span>STUDIO PREVIEW</span>
+        </div>
+        <button type="button" class="button button-secondary" id="btnShotMode">Switch Dark / Light Preview</button>
+      </div>
+      <div class="shot-frame" id="shotFrame">
+        <img id="heroShotImg" src="assets/aurawall-dark.jpg" width="1100" height="800" alt="AuraWall Studio running at 13.1 MB RAM with live shaders, CAS controls, and bento library">
+        <span class="zoom-pill">Click to enlarge</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>ENGINE IMPROVEMENTS</p>
+          <h2>Built for <em>gamers &amp; laptops.</em></h2>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="bento feat-card">
+          <span class="feat-num">#01</span>
+          <h3>Zero-VRAM Game Mode Freeze</h3>
+          <p>Detects fullscreen, borderless games, and custom .exe rules. Snapshots the current sharpened frame into a lightweight GDI static image, unloads D3D11 + Media Foundation completely (0% GPU, 0 MB VRAM), and resumes at the exact playback second after you exit.</p>
+        </article>
+        <article class="bento feat-card">
+          <span class="feat-num">#02</span>
+          <h3>Auto-Sharpen Below 2K (AMD CAS)</h3>
+          <p>Automatically detects any video or image under 2560×1440 and activates real-time GPU AMD FidelityFX Contrast Adaptive Sharpening + 5-tap Catmull-Rom Bicubic upscaling with anti-ringing and a live desktop Before/After split slider.</p>
+        </article>
+        <article class="bento feat-card">
+          <span class="feat-num">#03</span>
+          <h3>Hover-to-Play Video Previews</h3>
+          <p>Hover any video or GIF card inside AuraWall Studio to stream an instant muted loop preview via a zero-bloat local HTTP Range server—released immediately when your mouse leaves.</p>
+        </article>
+        <article class="bento feat-card">
+          <span class="feat-num">#04</span>
+          <h3>6 Built-in 4K GPU Shaders + FX</h3>
+          <p>Ships with Aurora Borealis, Cyberpunk Horizon, Cosmic Nebula, Liquid Silk, Midnight Rain Bokeh, and Zen Bokeh Drift—plus GPU weather particles (rain, snow, embers, fireflies, sakura), mouse 3D parallax, and a 32-band WASAPI audio visualizer.</p>
+        </article>
+        <article class="bento feat-card">
+          <span class="feat-num">#05</span>
+          <h3>Offline 2K/4K Super-Res Upscaler</h3>
+          <p>Permanently upscale any static wallpaper below 2K to crisp 2560×1440 or 3840×2160 PNG using our 16-tap Bicubic + edge-directed CAS GPU pipeline.</p>
+        </article>
+        <article class="bento feat-card">
+          <span class="feat-num">#06</span>
+          <h3>Win11 24H2+ &amp; Steam Workshop</h3>
+          <p>Native Windows 11 24H2/25H2 Raised Desktop layering behind icons, multi-monitor Per-Monitor/Clone/Span layouts, day/night scheduler, laptop battery auto-freeze, and 1-click Steam Wallpaper Engine Workshop folder import.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>GETTING STARTED</p>
+          <h2>Extract. Launch. <em>Enjoy.</em></h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="bento panel">
+          <ol class="steps">
+            <li><span class="step-n">1</span><div><h3>Download &amp; extract the portable ZIP</h3><p>Unzip <code>AuraWall-Windows-x64.zip</code> anywhere on your PC. No installation or admin privileges required.</p></div></li>
+            <li><span class="step-n">2</span><div><h3>Open Launch-AuraWall.bat</h3><p>Starts the ultra-light <code>AuraWallEngine.exe</code> in the System Tray and opens <code>AuraWallStudio.exe</code>.</p></div></li>
+            <li><span class="step-n">3</span><div><h3>Drag &amp; drop videos or scan Workshop</h3><p>Drop MP4/MKV/WebM/GIF/JPG/PNG files right into Studio, hover cards to preview, or click Steam Workshop to import existing wallpapers.</p></div></li>
+            <li><span class="step-n">4</span><div><h3>Close Studio to free 100% UI RAM</h3><p>Closing the Studio window exits the UI process completely—only the native ~13 MB engine stays in your tray.</p></div></li>
+          </ol>
+        </div>
+        <aside class="bento panel">
+          <span class="eyebrow" style="margin:0;"><span class="dot"></span>SYSTEM REQUIREMENTS</span>
+          <dl class="spec-dl">
+            <div><dt>OS</dt><dd>Windows 11 (incl. 24H2/25H2) &amp; Win 10 x64</dd></div>
+            <div><dt>Graphics</dt><dd>Any Direct3D 11 GPU (Intel / NVIDIA / AMD)</dd></div>
+            <div><dt>Runtime</dt><dd>.NET Framework 4.8 + Edge WebView2 (built-in)</dd></div>
+            <div><dt>Codecs</dt><dd>Native Windows Media Foundation DXVA</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>LATEST RELEASE</p>
+          <h2>Download <em>AuraWall</em></h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="bento panel">
+          <dl class="spec-dl">
+            <div><dt>Build</dt><dd>December 2, 2026 (build-2026.12.02)</dd></div>
+            <div><dt>Package</dt><dd>Portable Windows x64 ZIP (483 KB)</dd></div>
+            <div><dt>Engine Binary</dt><dd>AuraWallEngine.exe (281 KB)</dd></div>
+            <div><dt>License</dt><dd>MIT Open Source</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Download AuraWall-Windows-x64.zip</a>
+            <a class="button button-secondary" href="https://github.com/25020616/AuraWall/releases/tag/build-2026.12.02" target="_blank" rel="noopener">Release notes ↗</a>
+          </div>
+        </div>
+        <div class="bento panel">
+          <div class="checksum-box">
+            <div class="checksum-head">
+              <span>SHA-256 · AuraWall-Windows-x64.zip</span>
+              <button type="button" class="button button-secondary" style="min-height:28px;padding:0 10px;font-size:.73rem;" id="btnCopySha">Copy</button>
+            </div>
+            <code class="checksum-code" id="shaCode">023F5AF3A574838931773970CC26E4D1AC8A43C07A4655A733DE14D3DCB646B7</code>
+          </div>
+          <p class="build-meta" style="margin:0;">Verify with PowerShell <code>Get-FileHash AuraWall-Windows-x64.zip</code>. Source code &amp; build script are open on GitHub.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>FAQ</p>
+          <h2>Common <em>questions.</em></h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details><summary>How does Zero-VRAM Game Mode actually save FPS?</summary><p>Instead of keeping a video decoder and Direct3D swapchain alive in the background, AuraWall captures the exact current frame to a lightweight GDI static image, shuts down Media Foundation &amp; Direct3D 11 completely (0% GPU, 0 MB VRAM), and seamlessly reloads at the exact saved timestamp when your game exits.</p></details>
+        <details><summary>Does Auto-Sharpen (&lt;2K) work on both videos and images?</summary><p>Yes! Any media with native resolution below 2560×1440 automatically runs through our real-time HLSL AMD FidelityFX CAS + Catmull-Rom Bicubic pixel shader on the GPU. For static images, you can also run the 16-tap offline GPU upscaler to save a permanent 2K or 4K PNG.</p></details>
+        <details><summary>Does it work on Windows 11 24H2 / 25H2 (Build 26100+)?</summary><p>Yes. AuraWall explicitly detects Windows 11 24H2+ Raised Desktop (<code>WS_EX_NOREDIRECTIONBITMAP</code> on <code>Progman</code>) and injects a layered child surface right beneath <code>SHELLDLL_DefView</code>, while keeping full legacy <code>WorkerW</code> compatibility for Windows 10.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 <strong>Nguyễn Gia Huy</strong> · AuraWall</span>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="https://giahuydevtrai.online/">giahuydevtrai.online ↗</a>
+      <a href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="vi.html">Tiếng Việt</a>
+    </div>
+  </footer>
+
+  <dialog class="img-modal" id="zoomModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong>AuraWall Studio Preview</strong>
+        <button type="button" class="button button-icon" id="btnCloseModal">✕</button>
+      </div>
+      <img id="zoomModalImg" src="assets/aurawall-dark.jpg" alt="AuraWall Studio full screenshot">
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="site.js"></script>
+</body>
+</html>

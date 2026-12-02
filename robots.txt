@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aurawallpaper.giahuydevtrai.online/sitemap.xml

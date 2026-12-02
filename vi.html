@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e18">
+  <title>AuraWall — Ứng dụng Hình Nền Động Siêu Nhẹ Direct3D 11 cho Windows</title>
+  <meta name="description" content="Ứng dụng hình nền động Windows phong cách Wallpaper Engine do Gia Huy phát triển: ~13 MB RAM, vào game tự hóa ảnh tĩnh 0% GPU, tự làm sắc nét ảnh/video dưới 2K bằng AMD CAS, di chuột để preview video.">
+  <link rel="canonical" href="https://aurawallpaper.giahuydevtrai.online/vi.html">
+  <link rel="alternate" hreflang="en" href="https://aurawallpaper.giahuydevtrai.online/">
+  <link rel="alternate" hreflang="vi" href="https://aurawallpaper.giahuydevtrai.online/vi.html">
+  <meta property="og:title" content="AuraWall — Hình Nền Động Siêu Nhẹ & Sắc Nét cho Windows">
+  <meta property="og:description" content="Ăn ~13 MB RAM, vào game hóa ảnh tĩnh 0% GPU, tự làm nét video/ảnh dưới 2K bằng AMD CAS và preview video khi di chuột.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aurawallpaper.giahuydevtrai.online/vi.html">
+  <meta property="og:image" content="https://aurawallpaper.giahuydevtrai.online/assets/aurawall-dark.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap chrome">
+    <div class="chrome-top">
+      <div class="chrome-left">
+        <a class="brand" href="#overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </span>
+          <span>AuraWall <i>Studio</i></span>
+        </a>
+        <span class="divider-v"></span>
+        <a class="portfolio-chip" href="https://giahuydevtrai.online/">← Trang chủ Gia Huy</a>
+      </div>
+      <div class="chrome-right">
+        <nav class="lang-switch" aria-label="Ngôn ngữ">
+          <a href="./">EN</a>
+          <a href="vi.html" aria-current="page">VI</a>
+        </nav>
+        <button type="button" class="button button-icon" id="btnTheme" title="Đổi Sáng / Tối">◐</button>
+        <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">GitHub</a>
+        <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Tải bản ZIP</a>
+      </div>
+    </div>
+    <div class="chrome-bottom">
+      <nav class="main-nav" id="siteNav">
+        <span class="selected-pill" id="selPill" aria-hidden="true"></span>
+        <span class="ghost-pill" id="ghostPill" aria-hidden="true"></span>
+        <a href="#overview" aria-current="location">Tổng quan</a>
+        <a href="#features">Tính năng</a>
+        <a href="#setup">Cài đặt</a>
+        <a href="#download">Tải xuống</a>
+        <a href="#faq">Hỏi đáp</a>
+      </nav>
+      <span class="status-pill"><span class="dot"></span>Windows 11 24H2 / 10 x64 · Bản Portable 483 KB</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="overview" class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>AURAWALL / DIRECT3D 11 LIVE WALLPAPER ENGINE</p>
+          <h1>Hình nền sống <em><span class="float-text">siêu nhẹ &amp; sắc nét.</span></em></h1>
+          <p class="hero-desc">
+            Ứng dụng hình nền động thuần Direct3D 11 + Media Foundation tối ưu RAM siêu thấp (~13 MB).
+            Vào game tự hóa video thành ảnh tĩnh 0% GPU / 0 MB VRAM, thoát game phát tiếp đúng giây, tự làm sắc nét mọi video/ảnh dưới 2K bằng AMD CAS, và di chuột để preview video tức thì.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Tải cho Windows x64</a>
+            <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">Xem mã nguồn GitHub ↗</a>
+          </div>
+          <p class="build-meta">Bản Portable ZIP · 483 KB · Build 02/12/2026 · Mã nguồn mở MIT</p>
+        </div>
+
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker lit s1">⚡ Vào game 0% GPU</span>
+          <span class="sticker s2">✦ AMD CAS Tự nét &lt;2K</span>
+          <span class="sticker s3"><span class="dot"></span>~13.1 MB RAM</span>
+          <span class="sticker s4">▶ Di chuột Preview Video</span>
+          <span class="sticker s5">&gt;_ Direct3D 11 · Win11 24H2</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts">
+      <article class="bento fact fact-primary">
+        <span class="fact-label">RAM chạy nền</span>
+        <strong class="fact-val">~13 MB</strong>
+        <span class="fact-note">Kiến trúc 2 tiến trình · Đóng Studio giải phóng 100% RAM UI</span>
+      </article>
+      <article class="bento fact">
+        <span class="fact-label">Khi chơi Game</span>
+        <strong class="fact-val">0% GPU</strong>
+        <span class="fact-note">Hóa ảnh tĩnh 0 MB VRAM · Thoát game chạy tiếp đúng giây</span>
+      </article>
+      <article class="bento fact">
+        <span class="fact-label">Tự làm nét (&lt;2K)</span>
+        <strong class="fact-val">AMD CAS</strong>
+        <span class="fact-note">Làm nét GPU 60 FPS + nội suy Catmull-Rom Bicubic</span>
+      </article>
+      <article class="bento fact">
+        <span class="fact-label">Dung lượng gói</span>
+        <strong class="fact-val">483 KB</strong>
+        <span class="fact-note">Không cần cài đặt · Không Electron · Giải mã phần cứng DXVA</span>
+      </article>
+    </section>
+
+    <section class="bento showcase">
+      <div class="showcase-bar">
+        <span class="eyebrow" style="margin:0;"><span class="dot"></span>GIAO DIỆN AURAWALL STUDIO</span>
+        <button type="button" class="button button-secondary" id="btnShotMode">Đổi ảnh xem Sáng / Tối</button>
+      </div>
+      <div class="shot-frame" id="shotFrame">
+        <img id="heroShotImg" src="assets/aurawall-dark.jpg" width="1100" height="800" alt="Giao diện AuraWall Studio đang chạy thực tế chỉ 13.1 MB RAM">
+        <span class="zoom-pill">Bấm để phóng to</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>CẢI TIẾN NỔI BẬT</p>
+          <h2>Tối ưu cho <em>game thủ &amp; laptop.</em></h2>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="bento feat-card"><span class="feat-num">#01</span><h3>Zero-VRAM Game Mode Freeze</h3><p>Tự nhận diện game Fullscreen / Borderless và danh sách .exe tùy chỉnh. Chụp khung hình video hiện tại làm ảnh tĩnh GDI, giải phóng 100% D3D11 + Video Decoder (0% GPU, 0 MB VRAM) và tự chạy lại đúng giây khi thoát game.</p></article>
+        <article class="bento feat-card"><span class="feat-num">#02</span><h3>Tự làm sắc nét dưới 2K (AMD CAS)</h3><p>Tự nhận diện video/ảnh dưới 2560×1440 và bật bộ lọc GPU AMD FidelityFX CAS + Catmull-Rom Bicubic 5-tap chống viền trắng, kèm thanh chia so sánh Trước/Sau ngay trên Desktop.</p></article>
+        <article class="bento feat-card"><span class="feat-num">#03</span><h3>Di chuột Preview Video mượt mà</h3><p>Di chuột vào bất kỳ thẻ video hoặc GIF nào trong thư viện Studio để chạy preview lặp tức thì qua bộ streaming Range nội bộ, rời chuột tự giải phóng RAM ngay.</p></article>
+        <article class="bento feat-card"><span class="feat-num">#04</span><h3>6 Shader 4K &amp; Sóng nhạc WASAPI</h3><p>Tích hợp 6 hình nền Shader 4K (Aurora, Cyberpunk, Nebula, Liquid Silk, Midnight Rain, Zen Bokeh), hiệu ứng hạt thời tiết GPU, Parallax 3D theo chuột và sóng nhạc 32-Band.</p></article>
+        <article class="bento feat-card"><span class="feat-num">#05</span><h3>Nâng cấp ảnh 2K / 4K bằng GPU</h3><p>Xuất ảnh tĩnh dưới 2K thành bản 2560×1440 hoặc 3840×2160 PNG sắc nét vĩnh viễn bằng bộ lọc 16-Tap Bicubic + Edge-Directed CAS.</p></article>
+        <article class="bento feat-card"><span class="feat-num">#06</span><h3>Chuẩn Win11 24H2 &amp; Steam Workshop</h3><p>Hỗ trợ lớp Raised Desktop Windows 11 24H2/25H2, đa màn hình, đổi hình nền theo giờ Sáng/Trưa/Chiều/Đêm, tiết kiệm pin Laptop và quét thư mục Steam Wallpaper Engine Workshop 1 click.</p></article>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="section-head"><div><p class="eyebrow"><span class="dot"></span>HƯỚNG DẪN NHANH</p><h2>Giải nén. Mở. <em>Xài ngay.</em></h2></div></div>
+      <div class="two-col">
+        <div class="bento panel">
+          <ol class="steps">
+            <li><span class="step-n">1</span><div><h3>Tải &amp; giải nén bản Portable</h3><p>Giải nén <code>AuraWall-Windows-x64.zip</code> vào bất kỳ thư mục nào, không cần cài đặt hay quyền Admin.</p></div></li>
+            <li><span class="step-n">2</span><div><h3>Chạy Launch-AuraWall.bat</h3><p>Khởi chạy <code>AuraWallEngine.exe</code> siêu nhẹ ở khay hệ thống và mở giao diện <code>AuraWallStudio.exe</code>.</p></div></li>
+            <li><span class="step-n">3</span><div><h3>Kéo thả video hoặc quét Workshop</h3><p>Thả file MP4/MKV/WebM/GIF/Ảnh vào cửa sổ Studio, di chuột lên thẻ video để preview trước khi áp dụng.</p></div></li>
+            <li><span class="step-n">4</span><div><h3>Đóng Studio để tiết kiệm 100% RAM giao diện</h3><p>Đóng cửa sổ Studio xong chỉ còn tiến trình Engine ~13 MB chạy ngầm mượt mà dưới khay hệ thống.</p></div></li>
+          </ol>
+        </div>
+        <aside class="bento panel">
+          <span class="eyebrow" style="margin:0;"><span class="dot"></span>YÊU CẦU HỆ THỐNG</span>
+          <dl class="spec-dl">
+            <div><dt>Hệ điều hành</dt><dd>Windows 11 (gồm 24H2/25H2) &amp; Win 10 x64</dd></div>
+            <div><dt>Đồ họa</dt><dd>Mọi GPU Direct3D 11 (Intel / NVIDIA / AMD)</dd></div>
+            <div><dt>Nền tảng</dt><dd>.NET Framework 4.8 + Edge WebView2 (có sẵn)</dd></div>
+            <div><dt>Giải mã Video</dt><dd>Windows Media Foundation DXVA phần cứng</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="section-head"><div><p class="eyebrow"><span class="dot"></span>BẢN PHÁT HÀNH MỚI NHẤT</p><h2>Tải xuống <em>AuraWall</em></h2></div></div>
+      <div class="two-col">
+        <div class="bento panel">
+          <dl class="spec-dl">
+            <div><dt>Phiên bản</dt><dd>02/12/2026 (build-2026.12.02)</dd></div>
+            <div><dt>Định dạng</dt><dd>Portable Windows x64 ZIP (483 KB)</dd></div>
+            <div><dt>Tiến trình nền</dt><dd>AuraWallEngine.exe (281 KB)</dd></div>
+            <div><dt>Giấy phép</dt><dd>MIT Open Source</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Tải AuraWall-Windows-x64.zip</a>
+            <a class="button button-secondary" href="https://github.com/25020616/AuraWall/releases/tag/build-2026.12.02" target="_blank" rel="noopener">Chi tiết bản phát hành ↗</a>
+          </div>
+        </div>
+        <div class="bento panel">
+          <div class="checksum-box">
+            <div class="checksum-head">
+              <span>SHA-256 · AuraWall-Windows-x64.zip</span>
+              <button type="button" class="button button-secondary" style="min-height:28px;padding:0 10px;font-size:.73rem;" id="btnCopySha">Sao chép</button>
+            </div>
+            <code class="checksum-code" id="shaCode">023F5AF3A574838931773970CC26E4D1AC8A43C07A4655A733DE14D3DCB646B7</code>
+          </div>
+          <p class="build-meta" style="margin:0;">Kiểm tra toàn vẹn bằng <code>Get-FileHash AuraWall-Windows-x64.zip</code>. Toàn bộ mã nguồn C# &amp; HLSL mở trên GitHub.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head"><div><p class="eyebrow"><span class="dot"></span>CÂU HỎI THƯỜNG GẶP</p><h2>Giải đáp <em>nhanh.</em></h2></div></div>
+      <div class="faq">
+        <details><summary>Zero-VRAM Game Mode khác gì tạm dừng video thông thường?</summary><p>Thay vì chỉ pause video nhưng vẫn giữ hàng trăm MB VRAM &amp; bộ giải mã trong GPU, AuraWall chụp frame hiện tại thành ảnh tĩnh GDI rồi giải phóng toàn bộ Media Foundation + Direct3D 11 (0% GPU, 0 MB VRAM), thoát game tự phát lại đúng giây cũ.</p></details>
+        <details><summary>Tự làm sắc nét (&lt;2K) áp dụng cho cả Video lẫn Ảnh?</summary><p>Đúng vậy. Mọi video/ảnh dưới 2560×1440 đều tự bật shader GPU AMD FidelityFX CAS + Catmull-Rom Bicubic ở 60 FPS mà không tốn thêm dung lượng ổ cứng. Ảnh tĩnh còn có nút nâng cấp 16-Tap lên 2K/4K vĩnh viễn.</p></details>
+        <details><summary>Có tương thích Windows 11 24H2 / 25H2 mới nhất không?</summary><p>Có. AuraWall nhận diện trực tiếp cấu trúc Raised Desktop (<code>Progman</code> + <code>WS_EX_LAYERED</code> dưới <code>SHELLDLL_DefView</code>) trên Windows 11 Build 26100+/26300 và tự fallback sang <code>WorkerW</code> trên Windows 10.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 <strong>Nguyễn Gia Huy</strong> · AuraWall</span>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="https://giahuydevtrai.online/">giahuydevtrai.online ↗</a>
+      <a href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="./">English</a>
+    </div>
+  </footer>
+
+  <dialog class="img-modal" id="zoomModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong>AuraWall Studio Preview</strong>
+        <button type="button" class="button button-icon" id="btnCloseModal">✕</button>
+      </div>
+      <img id="zoomModalImg" src="assets/aurawall-dark.jpg" alt="AuraWall Studio full screenshot">
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="site.js"></script>
+</body>
+</html>
