@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-float-paused="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0e18" />
+  <title>AuraWall Studio · Gia Huy Vibe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Sticky 2-Tier Glass Chrome (Exact giahuydevtrai.online layout) -->
+  <header class="chrome" id="chromeHeader">
+    <div class="chrome-top">
+      <div class="chrome-identity">
+        <button type="button" class="brand" id="brandHome" aria-label="AuraWall home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </span>
+          <span>AuraWall <i>Studio</i></span>
+        </button>
+
+        <div class="menu-anchor workspace">
+          <button type="button" class="button button-quiet workspace-toggle" id="btnWorkspaceMenu" aria-expanded="false">
+            <span class="workspace-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <span data-i18n="workspace">Workspace</span>
+            <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="popover hidden" id="workspacePopover" role="menu">
+            <button type="button" class="button button-quiet" id="popWorkshop">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="btn_workshop">Quét Steam Workshop</span>
+            </button>
+            <button type="button" class="button button-quiet" id="popReattach">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span data-i18n="act_reattach">Gắn lại lớp Desktop</span>
+            </button>
+            <button type="button" class="button button-quiet" id="popTrimRam">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+              <span data-i18n="btn_trim">Dọn RAM Engine ngay</span>
+            </button>
+            <button type="button" class="button button-quiet" id="popOpenData">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span data-i18n="act_cache">Mở thư mục Cache</span>
+            </button>
+            <hr class="pop-sep" />
+            <button type="button" class="button button-quiet" id="popTheme">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <span id="popThemeLabel">Chuyển sang giao diện Sáng</span>
+            </button>
+            <button type="button" class="button button-quiet" id="popFloatToggle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              <span id="popFloatLabel">Tạm dừng hiệu ứng nổi</span>
+            </button>
+            <button type="button" class="button button-quiet" id="popLang">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span id="popLangLabel">Language: Tiếng Việt</span>
+            </button>
+            <hr class="pop-sep" />
+            <button type="button" class="button button-quiet pop-danger" id="popQuitAll">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+              <span data-i18n="act_quit">Tắt hoàn toàn Engine</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chrome-search-wrap">
+        <button type="button" class="button button-quiet chrome-search" id="btnOpenPalette">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span data-i18n="search_ph">Tìm hình nền, bật CAS &lt;2K, Game Mode…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+
+      <div class="chrome-tools">
+        <button type="button" class="button button-secondary btn-compact" id="btnQuickFreeze" title="Đóng băng thành ảnh tĩnh (0% GPU)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20m-5-15 5 5 5-5m-10 10 5-5 5 5"/></svg>
+          <span data-i18n="btn_freeze">Ảnh tĩnh</span>
+        </button>
+        <button type="button" class="button button-icon" id="btnQuickPause" title="Tạm dừng / Phát">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button type="button" class="button button-icon" id="btnThemeQuick" title="Chuyển chế độ Sáng / Tối">
+          <svg id="themeQuickIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button type="button" class="button button-primary" id="btnImport">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-i18n="btn_import">Thêm Media</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Sliding Spring Nav Pill Bar -->
+    <div class="chrome-bottom">
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <span class="selected-pill" id="navSelectedPill" aria-hidden="true"></span>
+        <span class="ghost-pill" id="navGhostPill" aria-hidden="true"></span>
+
+        <button type="button" class="nav-tab" data-tab="library" aria-current="page">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span data-i18n="nav_library">Khám phá</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="sharpen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <span data-i18n="nav_sharpen">Làm nét &lt;2K</span>
+          <em class="tab-badge" id="navCasBadge">CAS</em>
+        </button>
+        <button type="button" class="nav-tab" data-tab="gamemode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-i18n="nav_gamemode">Game Mode</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="effects">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          <span data-i18n="nav_effects">Hiệu ứng &amp; Audio</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="system">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span data-i18n="nav_system">Màn hình &amp; Lịch</span>
+        </button>
+      </nav>
+
+      <button type="button" class="workspace-status" id="statusPillBtn" title="Bấm để dọn RAM / xem trạng thái">
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        <strong id="statusPillText">LIVE · 30 FPS · -- MB</strong>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Editorial Bento Stage -->
+  <main id="main" class="app-main" tabindex="-1">
+    <!-- TAB 1: EXPLORE / LIBRARY -->
+    <section class="page-view portfolio-view active" id="tab-library">
+      <!-- Editorial Hero + Interactive Floating Stickers -->
+      <header class="page-heading hero-stage" id="heroStage">
+        <div class="hero-copy">
+          <p class="eyebrow page-eyebrow"><span aria-hidden="true"></span><span data-i18n="hero_eyebrow">AURAWALL / DIRECT3D 11 ENGINE</span></p>
+          <h1>
+            <span data-i18n="hero_title">Hình nền sống</span>
+            <em><span class="float-text" data-i18n="hero_emphasis">siêu mượt &amp; nhẹ RAM?</span></em>
+          </h1>
+          <p class="page-description" data-i18n="hero_desc">Vào game tự hóa ảnh tĩnh 0% GPU, thoát game chạy tiếp đúng giây. Video &amp; ảnh dưới 2K tự làm sắc nét bằng AMD CAS trên GPU.</p>
+        </div>
+
+        <!-- Floating Spatial Stickers (giahuy spatial vibe + interactive!) -->
+        <div class="floating-stickers" aria-label="Quick floating stickers">
+          <button type="button" class="sticker sticker-1" id="stkFreeze" title="Click để đóng băng video thành ảnh tĩnh">
+            <span class="stk-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <span>0% GPU Freeze</span>
+          </button>
+          <button type="button" class="sticker sticker-2" id="stkCas" title="Mở cấu hình làm nét <2K CAS">
+            <span class="stk-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8-5.8 1.9 5.8 1.9L12 19l1.9-5.8 5.8-1.9-5.8-1.9L12 3z"/></svg>
+            </span>
+            <span id="stkCasLabel">CAS &lt;2K Ready</span>
+          </button>
+          <button type="button" class="sticker sticker-3" id="stkRam" title="Click để dọn RAM Engine ngay">
+            <span class="stk-dot"></span>
+            <span id="stkRamLabel">-- MB RAM</span>
+          </button>
+          <span class="sticker sticker-4 sticker-icon-only" title="Direct3D 11 Hardware Pipeline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </span>
+          <span class="sticker sticker-5" title="Windows 11 24H2 Raised Desktop Ready">
+            <span class="stk-dot"></span>
+            <span>Win11 x64</span>
+          </span>
+        </div>
+
+        <div class="toolbar page-actions">
+          <button type="button" class="button button-secondary" id="btnWorkshopHero">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="btn_workshop_short">Steam Workshop</span>
+          </button>
+          <button type="button" class="button button-primary" id="btnNextWall">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            <span data-i18n="btn_next_full">Đổi hình nền tiếp</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 4 Bento KPI Fact Cards (Exact giahuydevtrai.online pv-facts strip!) -->
+      <div class="pv-facts">
+        <div class="bento pv-fact pv-fact-primary">
+          <button type="button" class="pv-fact-link" id="factRamBtn">
+            <span class="pv-fact-heading">
+              <span class="pv-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg></span>
+              <span data-i18n="fact_ram_title">RAM Engine</span>
+              <span class="pv-corner"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+            </span>
+            <strong class="pv-fact-value" id="factRamVal">-- MB</strong>
+            <span class="pv-fact-note" id="factRamNote">Click để dọn RAM · Đóng Studio = 0 MB UI</span>
+          </button>
+        </div>
+
+        <div class="bento pv-fact">
+          <button type="button" class="pv-fact-link" id="factGpuBtn">
+            <span class="pv-fact-heading">
+              <span class="pv-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span data-i18n="fact_gpu_title">Trạng thái GPU</span>
+              <span class="pv-corner"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+            </span>
+            <strong class="pv-fact-value" id="factGpuVal">30 FPS</strong>
+            <span class="pv-fact-note" id="factGpuNote">D3D11 DXVA · Click để đóng băng ảnh tĩnh</span>
+          </button>
+        </div>
+
+        <div class="bento pv-fact">
+          <button type="button" class="pv-fact-link" id="factCasBtn">
+            <span class="pv-fact-heading">
+              <span class="pv-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8-5.8 1.9 5.8 1.9L12 19l1.9-5.8 5.8-1.9-5.8-1.9L12 3z"/></svg></span>
+              <span data-i18n="fact_cas_title">Auto-Sharpen &lt;2K</span>
+              <span class="pv-corner"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+            </span>
+            <strong class="pv-fact-value" id="factCasVal">Auto</strong>
+            <span class="pv-fact-note" id="factCasNote">AMD FidelityFX CAS + Catmull-Rom</span>
+          </button>
+        </div>
+
+        <div class="bento pv-fact">
+          <button type="button" class="pv-fact-link" id="factLibBtn">
+            <span class="pv-fact-heading">
+              <span class="pv-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+              <span data-i18n="fact_lib_title">Thư viện &amp; Pin</span>
+              <span class="pv-corner"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+            </span>
+            <strong class="pv-fact-value" id="factLibVal">06</strong>
+            <span class="pv-fact-note" id="factLibNote">Cắm sạc AC · Kéo thả file vào đây</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Active Wallpaper + Quick Controls Bento Row (Exact pv-home-row!) -->
+      <div class="pv-home-row">
+        <article class="bento pv-featured">
+          <div class="pv-feature-body">
+            <div class="pv-panel-top">
+              <span class="pv-index">#01</span>
+              <span class="pv-eyebrow" data-i18n="active_wall_label">HÌNH NỀN ĐANG CHẠY</span>
+              <span class="pill-mini pill-cas hidden" id="inspCasBadge">CAS 2K ON</span>
+            </div>
+            <div class="pv-feature-title">
+              <span class="pv-feature-mark">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </span>
+              <h2 id="inspTitleHeading">Aurora <em class="float-text float-secondary">Borealis</em></h2>
+            </div>
+            <p id="inspMeta">Built-in 4K GPU Shader · 3840×2160</p>
+            <div class="feature-btn-row">
+              <button type="button" class="button pv-feature-link" id="btnJumpSharpen">
+                <span data-i18n="btn_tune_cas">Chỉnh làm nét CAS</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </button>
+              <button type="button" class="button pv-feature-link hidden" id="btnUpscale2KHero">✦ Upscale ảnh 2K</button>
+              <button type="button" class="button pv-feature-link hidden" id="btnUpscale4KHero">✦ 4K</button>
+            </div>
+          </div>
+
+          <div class="pv-image pv-feature-image">
+            <button type="button" class="pv-image-link" id="btnPreviewZoom" aria-label="Phóng to hình nền">
+              <img id="inspThumb" alt="Active wallpaper preview" />
+            </button>
+            <div class="preview-pills">
+              <span class="pill-mini" id="inspType">SHADER</span>
+              <span class="pill-mini" id="inspRes">3840×2160</span>
+            </div>
+            <button type="button" class="button button-icon pv-zoom" id="btnZoomIcon" aria-label="Zoom">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- #02 Quick Tuning Bento Card -->
+        <aside class="bento pv-command">
+          <div class="pv-panel-top">
+            <span class="pv-index">#02</span>
+            <span class="pv-eyebrow" data-i18n="quick_ctrl_label">ĐIỀU KHIỂN NHANH</span>
+          </div>
+
+          <div class="ctrl-group">
+            <label data-i18n="lbl_fillmode">Chế độ hiển thị</label>
+            <select id="selFillMode">
+              <option value="Cover">Cover (Lấp đầy màn hình)</option>
+              <option value="Contain">Contain (Giữ trọn khung)</option>
+              <option value="Stretch">Stretch (Kéo giãn)</option>
+              <option value="Center">Center (1:1 gốc)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <label data-i18n="lbl_speed">Tốc độ phát</label>
+              <span class="val-pill" id="valSpeed">1.00x</span>
+            </div>
+            <input type="range" id="rngSpeed" min="0.25" max="2.0" step="0.05" value="1.0" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <label data-i18n="lbl_volume">Âm lượng Video</label>
+              <label class="inline-switch">
+                <input type="checkbox" id="chkMuted" checked />
+                <span data-i18n="lbl_mute">Tắt tiếng</span>
+              </label>
+            </div>
+            <input type="range" id="rngVolume" min="0" max="1" step="0.05" value="0" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <label data-i18n="lbl_parallax">Nghiêng theo chuột (Parallax)</label>
+              <span class="val-pill" id="valParallax">30%</span>
+            </div>
+            <input type="range" id="rngParallax" min="0" max="1" step="0.05" value="0.30" />
+          </div>
+
+          <label class="switch-row compact-switch">
+            <span data-i18n="lbl_breathing">Zoom thở nhẹ (Living Photo)</span>
+            <input type="checkbox" class="switch-input" id="chkBreathing" />
+          </label>
+        </aside>
+      </div>
+
+      <!-- #03 Wallpaper Library Bento Section -->
+      <section class="bento library-bento">
+        <div class="library-head">
+          <div class="pv-panel-top">
+            <span class="pv-index">#03</span>
+            <span class="pv-eyebrow" data-i18n="lib_eyebrow">THƯ VIỆN HÌNH NỀN</span>
+          </div>
+
+          <div class="filter-controls">
+            <div class="filter-bar-pills" id="filterChips">
+              <span class="filter-active-pill" id="filterActivePill" aria-hidden="true"></span>
+              <button type="button" class="filter-chip active" data-filter="all" data-i18n="filter_all">Tất cả</button>
+              <button type="button" class="filter-chip" data-filter="favorite" data-i18n="filter_fav">Yêu thích</button>
+              <button type="button" class="filter-chip" data-filter="Video">Video</button>
+              <button type="button" class="filter-chip" data-filter="Image" data-i18n="filter_image">Ảnh</button>
+              <button type="button" class="filter-chip" data-filter="Gif">GIF</button>
+              <button type="button" class="filter-chip" data-filter="Shader">Shader 4K</button>
+              <button type="button" class="filter-chip" data-filter="below2k" data-i18n="filter_below2k">&lt; 2K (CAS)</button>
+            </div>
+
+            <div class="inline-search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchInput" placeholder="Lọc nhanh hình nền..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="wallpaper-grid" id="wallpaperGrid"></div>
+      </section>
+    </section>
+
+    <!-- TAB 2: AUTO-SHARPEN (<2K CAS) -->
+    <section class="page-view portfolio-view" id="tab-sharpen">
+      <header class="page-heading">
+        <div>
+          <p class="eyebrow page-eyebrow"><span aria-hidden="true"></span><span>GPU SHADER / AMD FIDELITYFX CAS</span></p>
+          <h1><span data-i18n="sharpen_h1_a">Tự làm sắc nét</span> <em><span class="float-text" data-i18n="sharpen_h1_b">dưới 2K</span></em></h1>
+          <p class="page-description" data-i18n="sharpen_sub">Tự phát hiện ảnh &amp; video dưới 2560×1440 rồi bật bộ lọc AMD CAS + Catmull-Rom Bicubic trực tiếp trên GPU ở 60 FPS — nét căng không viền trắng, không tốn ổ cứng.</p>
+        </div>
+        <div class="toolbar">
+          <span class="status-tag" id="casLiveBanner">AUTO-SHARPEN: STANDBY</span>
+        </div>
+      </header>
+
+      <div class="bento-two-col">
+        <div class="bento panel-card">
+          <div class="pv-panel-top"><span class="pv-index">#01</span><span class="pv-eyebrow">BỘ LỌC THỜI GIAN THỰC</span></div>
+          <h2>Cấu hình <em>CAS &amp; Bicubic</em></h2>
+
+          <div class="ctrl-group">
+            <label>Chế độ tự động kích hoạt</label>
+            <select id="selSharpenMode">
+              <option value="AutoBelow2K">Tự bật khi độ phân giải &lt; 2K (Khuyên dùng)</option>
+              <option value="AlwaysOn">Luôn bật cho mọi ảnh &amp; video</option>
+              <option value="Off">Tắt làm nét</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label>Ngưỡng nhận diện độ phân giải</label>
+            <select id="selSharpenThresh">
+              <option value="2560x1440">Dưới 2K QHD (2560 × 1440)</option>
+              <option value="3840x2160">Dưới 4K UHD (3840 × 2160)</option>
+              <option value="1920x1080">Dưới Full HD (1920 × 1080)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><label>Độ sắc nét (AMD FidelityFX CAS)</label><span class="val-pill" id="valCasStrength">72%</span></div>
+            <input type="range" id="rngCasStrength" min="0" max="1" step="0.02" value="0.72" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><label>Tăng chi tiết vi mô (Micro-Clarity)</label><span class="val-pill" id="valCasClarity">16%</span></div>
+            <input type="range" id="rngCasClarity" min="0" max="0.4" step="0.02" value="0.16" />
+          </div>
+
+          <label class="switch-row">
+            <div>
+              <strong>Nội suy sắc cạnh Catmull-Rom Bicubic</strong>
+              <small>Loại bỏ độ nhòe khi phóng to video 720p / 1080p</small>
+            </div>
+            <input type="checkbox" class="switch-input" id="chkBicubic" checked />
+          </label>
+
+          <label class="switch-row highlight-switch">
+            <div>
+              <strong>Thanh chia so sánh trực tiếp trên Desktop</strong>
+              <small>Trái: Hình gốc · Phải: Đã làm nét CAS 2K</small>
+            </div>
+            <input type="checkbox" class="switch-input" id="chkSplitDesktop" />
+          </label>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><label>Vị trí đường chia so sánh</label><span class="val-pill" id="valSplitPos">50%</span></div>
+            <input type="range" id="rngSplitPos" min="0.1" max="0.9" step="0.02" value="0.5" />
+          </div>
+        </div>
+
+        <div class="bento panel-card">
+          <div class="pv-panel-top"><span class="pv-index">#02</span><span class="pv-eyebrow">SO SÁNH TRỰC QUAN</span></div>
+          <h2>Trước &amp; <em>Sau CAS</em></h2>
+          <p class="muted">Kéo thanh trượt để so sánh độ sắc nét, hoặc nâng cấp vĩnh viễn ảnh dưới 2K bằng GPU 16-Tap Super-Res.</p>
+
+          <div class="compare-stage" id="compareStage">
+            <img id="cmpAfter" class="cmp-img cmp-after" alt="After CAS" />
+            <div class="cmp-before-wrap" id="cmpBeforeWrap">
+              <img id="cmpBefore" class="cmp-img cmp-before" alt="Before Raw" />
+            </div>
+            <div class="cmp-divider" id="cmpDivider"><div class="cmp-handle">↔</div></div>
+            <span class="cmp-tag cmp-tag-left">RAW ORIGINAL</span>
+            <span class="cmp-tag cmp-tag-right">CAS 2K ENHANCED</span>
+          </div>
+
+          <div class="sub-block">
+            <span class="eyebrow">ẢNH DƯỚI 2K TRONG THƯ VIỆN (OFFLINE 16-TAP UPSCALE)</span>
+            <div id="below2kList" class="mini-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GAME MODE & ZERO-VRAM FREEZE -->
+    <section class="page-view portfolio-view" id="tab-gamemode">
+      <header class="page-heading">
+        <div>
+          <p class="eyebrow page-eyebrow"><span aria-hidden="true"></span><span>ZERO-VRAM / SMART POWER ENGINE</span></p>
+          <h1><span data-i18n="gm_h1_a">Vào game hóa</span> <em><span class="float-text" data-i18n="gm_h1_b">ảnh tĩnh 0% GPU</span></em></h1>
+          <p class="page-description">Tự động chụp khung hình video sắc nét làm ảnh tĩnh rồi giải phóng toàn bộ Video Decoder + Direct3D 11 (~4–15 MB RAM, 0 MB VRAM). Thoát game tự phát lại đúng giây cũ.</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="button button-primary" id="btnTestFreeze">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Thử đóng băng ngay</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="bento-two-col">
+        <div class="bento panel-card">
+          <div class="pv-panel-top"><span class="pv-index">#01</span><span class="pv-eyebrow">TỰ ĐỘNG KÍCH HOẠT</span></div>
+          <h2>Game &amp; <em>Tiết kiệm Pin</em></h2>
+
+          <label class="switch-row">
+            <div><strong>Bật Game Mode thông minh</strong><small>Tự nhận diện game DirectX / Borderless Fullscreen</small></div>
+            <input type="checkbox" class="switch-input" id="chkGmEnabled" checked />
+          </label>
+
+          <label class="switch-row highlight-switch">
+            <div><strong>Zero-VRAM Freeze (Video → Ảnh tĩnh khi vào game)</strong><small>Giải phóng 100% VRAM &amp; Decoder, giữ khung hình sắc nét</small></div>
+            <input type="checkbox" class="switch-input" id="chkZeroVram" checked />
+          </label>
+
+          <label class="switch-row">
+            <div><strong>Nhận diện Fullscreen &amp; Borderless Game</strong><small>DirectX Exclusive + cửa sổ phủ kín 100% màn hình</small></div>
+            <input type="checkbox" class="switch-input" id="chkDetectFs" checked />
+          </label>
+
+          <label class="switch-row">
+            <div><strong>Đóng băng cả khi có cửa sổ Phóng to (Maximized)</strong><small>Tiết kiệm tối đa điện &amp; GPU khi đang code / lướt web</small></div>
+            <input type="checkbox" class="switch-input" id="chkDetectMax" />
+          </label>
+
+          <label class="switch-row">
+            <div><strong>Tự hóa Ảnh tĩnh khi rút sạc Laptop</strong><small id="batteryStatusHint">Đang kiểm tra trạng thái pin…</small></div>
+            <input type="checkbox" class="switch-input" id="chkBatteryFreeze" checked />
+          </label>
+
+          <label class="switch-row">
+            <div><strong>Tự tắt tiếng hình nền khi app khác phát âm thanh</strong><small>Không làm ồn khi xem YouTube, nghe nhạc hay gọi Discord</small></div>
+            <input type="checkbox" class="switch-input" id="chkMuteOther" checked />
+          </label>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><label>Độ trễ phát lại khi thoát game (chống giật Alt+Tab)</label><span class="val-pill" id="valResumeDelay">1.50s</span></div>
+            <input type="range" id="rngResumeDelay" min="0" max="5000" step="250" value="1500" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><label>Giới hạn FPS khi dùng Pin</label><span class="val-pill" id="valBatFps">24 FPS</span></div>
+            <input type="range" id="rngBatFps" min="15" max="60" step="3" value="24" />
+          </div>
+        </div>
+
+        <div class="bento panel-card">
+          <div class="pv-panel-top"><span class="pv-index">#02</span><span class="pv-eyebrow">QUY TẮC ỨNG DỤNG</span></div>
+          <h2>Danh sách <em>Game &amp; Whitelist</em></h2>
+          <p class="muted">Thêm tên tiến trình (<code>.exe</code>) để ép đóng băng ảnh, tạm dừng, tắt tiếng hoặc bỏ qua.</p>
+
+          <div class="rule-add-row">
+            <input type="text" id="inpRuleProc" placeholder="vd: VALORANT-Win64-Shipping" />
+            <select id="selRuleAction">
+              <option value="FreezeToImage">Ảnh tĩnh (0% GPU)</option>
+              <option value="Pause">Tạm dừng</option>
+              <option value="Mute">Chỉ tắt tiếng</option>
+              <option value="Ignore">Bỏ qua (Whitelist)</option>
+            </select>
+            <button type="button" class="button button-primary" id="btnAddRule">Thêm</button>
+          </div>
+
+          <div class="rules-list" id="rulesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VISUAL FX & AUDIO VISUALIZER -->
+    <section class="page-view portfolio-view" id="tab-effects">
+      <header class="page-heading">
+        <div>
+          <p class="eyebrow page-eyebrow"><span aria-hidden="true"></span><span>HLSL POST-FX / WASAPI LOOPBACK</span></p>
+          <h1><span>Hiệu ứng &amp;</span> <em><span class="float-text">Sóng nhạc sống</span></em></h1>
+          <p class="page-description">Biến mọi ảnh tĩnh thành hình nền sống: hạt mưa, tuyết, hoa anh đào, đom đóm, chỉnh màu GPU thời gian thực và sóng nhạc 32-Band nhảy theo âm thanh desktop.</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="button button-secondary" id="btnResetFx">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span>Khôi phục mặc định</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="bento-two-col">
+        <div class="bento panel-card">
+          <div class="pv-panel-top"><span class="pv-index">#01</span><span class="pv-eyebrow">CHỈNH MÀU THỜI GIAN THỰC</span></div>
+          <h2>Ánh sáng &amp; <em>Màu sắc</em></h2>
+          <div class="ctrl-group"><div class="ctrl-head"><label>Độ sáng (Brightness)</label><span class="val-pill" id="valBright">100%</span></div><input type="range" id="rngBright" min="0.3" max="1.8" step="0.02" value="1.0" /></div>
+          <div class="ctrl-group"><div class="ctrl-head"><label>Tương phản (Contrast)</label><span class="val-pill" id="valContrast">100%</span></div><input type="range" id="rngContrast" min="0.5" max="1.8" step="0.02" value="1.0" /></div>
+          <div class="ctrl-group"><div class="ctrl-head"><label>Độ bão hòa (Saturation)</label><span class="val-pill" id="valSat">100%</span></div><input type="range" id="rngSat" min="0" max="2.0" step="0.02" value="1.0" /></div>
+          <div class="ctrl-group"><div class="ctrl-head"><label>Xoay tông màu (Hue Shift)</label><span class="val-pill" id="valHue">0°</span></div><input type="range" id="rngHue" min="-180" max="180" step="2" value="0" /></div>
+          <div class="ctrl-group"><div class="ctrl-head"><label>Làm mờ nghệ thuật (Soft Blur)</label><span class="val-pill" id="valBlur">0%</span></div><input type="range" id="rngBlur" min="0" max="1.0" step="0.02" value="0" /></div>
+          <div class="ctrl-group"><div class="ctrl-head"><label>Viền điện ảnh (Vignette)</label><span class="val-pill" id="valVignette">8%</span></div><input type="range" id="rngVignette" min="0" max="1.0" step="0.02" value="0.08" /></div>
+        </div>
+
+        <div class="bento panel-card">
+          <div class="pv-panel-top"><span class="pv-index">#02</span><span class="pv-eyebrow">HẠT GPU &amp; WASAPI AUDIO</span></div>
+          <h2>Thời tiết &amp; <em>Sóng nhạc</em></h2>
+
+          <div class="ctrl-group">
+            <label>Lớp hạt chuyển động (cho cả ảnh tĩnh lẫn video)</label>
+            <select id="selParticles">
+              <option value="None">Không dùng</option>
+              <option value="Rain">Mưa rơi (Rain Streaks)</option>
+              <option value="Snow">Tuyết rơi (Soft Snow)</option>
+              <option value="Embers">Tàn lửa bay lên (Embers)</option>
+              <option value="Fireflies">Đom đóm phát sáng (Fireflies)</option>
+              <option value="Sakura">Cánh hoa anh đào (Sakura)</option>
+            </select>
+          </div>
+          <div class="ctrl-group"><div class="ctrl-head"><label>Mật độ hạt</label><span class="val-pill" id="valPartInt">55%</span></div><input type="range" id="rngPartInt" min="0.1" max="1.0" step="0.05" value="0.55" /></div>
+
+          <hr class="card-sep" />
+
+          <div class="ctrl-group">
+            <label>Sóng nhạc Desktop (WASAPI Loopback 32-Band)</label>
+            <select id="selAudioViz">
+              <option value="None">Tắt sóng nhạc</option>
+              <option value="Bars">Cột Spectrum 32-Band</option>
+              <option value="Pulse">Hào quang viền đập theo Bass</option>
+              <option value="Wave">Dải sóng Neon Horizon</option>
+            </select>
+          </div>
+          <div class="ctrl-group"><div class="ctrl-head"><label>Độ nhạy sóng nhạc</label><span class="val-pill" id="valAudioSens">1.1x</span></div><input type="range" id="rngAudioSens" min="0.2" max="3.0" step="0.1" value="1.1" /></div>
+
+          <div class="audio-meter-wrap">
+            <span class="eyebrow">AUDIO ENERGY</span>
+            <div class="audio-meter"><div class="audio-meter-fill" id="audioMeterFill"></div></div>
+          </div>
+
+          <hr class="card-sep" />
+
+          <label class="switch-row">
+            <div><strong>Đồng hồ tối giản trên nền Ảnh tĩnh</strong><small>Tự cập nhật giờ ngay cả khi video đã đóng băng 0% GPU</small></div>
+            <input type="checkbox" class="switch-input" id="chkClock" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MONITORS, PLAYLIST & SYSTEM -->
+    <section class="page-view portfolio-view" id="tab-system">
+      <header class="page-heading">
+        <div>
+          <p class="eyebrow page-eyebrow"><span aria-hidden="true"></span><span>MULTI-DISPLAY / SCHEDULER / SYSTEM</span></p>
+          <h1><span>Màn hình &amp;</span> <em><span class="float-text">Lịch tự động</span></em></h1>
+          <p class="page-description">Hỗ trợ Windows 11 24H2/25H2 Raised Desktop, nhiều màn hình độc lập, đổi hình nền theo giờ Sáng / Trưa / Chiều / Đêm và giới hạn FPS mát máy.</p>
+        </div>
+      </header>
+
+      <div class="bento-two-col">
+        <div class="bento panel-card">
+          <div class="pv-panel-top"><span class="pv-index">#01</span><span class="pv-eyebrow">ĐA MÀN HÌNH &amp; HỆ THỐNG</span></div>
+          <h2>Bố cục <em>Display</em></h2>
+
+          <div class="ctrl-group">
+            <label>Chế độ đa màn hình</label>
+            <select id="selMonitorLayout">
+              <option value="PerMonitor">Riêng biệt từng màn hình (Per-Monitor)</option>
+              <option value="Clone">Nhân bản cùng hình nền (Clone)</option>
+              <option value="Span">Trải dài xuyên màn hình (Span)</option>
+            </select>
+          </div>
+          <div id="monitorsList" class="mini-list"></div>
+
+          <hr class="card-sep" />
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><label>Giới hạn FPS tối đa (khuyên 30 FPS cho Laptop)</label><span class="val-pill" id="valTargetFps">30 FPS</span></div>
+            <input type="range" id="rngTargetFps" min="15" max="60" step="5" value="30" />
+          </div>
+
+          <label class="switch-row">
+            <div><strong>Khởi động cùng Windows</strong><small>Chỉ chạy ngầm AuraWallEngine siêu nhẹ, không mở Studio</small></div>
+            <input type="checkbox" class="switch-input" id="chkStartup" />
+          </label>
+
+          <dl class="diag-dl">
+            <div><dt>Desktop Attach Layer</dt><dd id="diagAttach">--</dd></div>
+            <div><dt>Memory Footprint</dt><dd id="diagRam">--</dd></div>
+          </dl>
+
+          <div class="toolbar">
+            <button type="button" class="button button-secondary" id="btnReattach">Gắn lại Desktop</button>
+            <button type="button" class="button button-secondary" id="btnOpenData">Thư mục Cache</button>
+            <button type="button" class="button button-danger" id="btnQuitAll">Tắt hoàn toàn Engine</button>
+          </div>
+        </div>
+
+        <div class="bento panel-card">
+          <div class="pv-panel-top"><span class="pv-index">#02</span><span class="pv-eyebrow">PLAYLIST &amp; KHUNG GIỜ</span></div>
+          <h2>Đổi hình nền <em>tự động</em></h2>
+
+          <label class="switch-row">
+            <div><strong>Bật lịch tự động đổi hình nền</strong><small>Đổi theo chu kỳ phút hoặc theo Sáng / Trưa / Chiều / Đêm</small></div>
+            <input type="checkbox" class="switch-input" id="chkPlEnabled" />
+          </label>
+
+          <div class="ctrl-group">
+            <label>Chế độ lập lịch</label>
+            <select id="selPlMode">
+              <option value="Interval">Chu kỳ theo phút (Playlist)</option>
+              <option value="TimeOfDay">Động theo khung giờ trong ngày</option>
+            </select>
+          </div>
+
+          <div id="plIntervalBox" class="sub-stack">
+            <div class="ctrl-group"><div class="ctrl-head"><label>Chu kỳ đổi (phút)</label><span class="val-pill" id="valPlInterval">15 phút</span></div><input type="range" id="rngPlInterval" min="1" max="120" step="1" value="15" /></div>
+            <label class="switch-row"><span>Phát ngẫu nhiên (Shuffle)</span><input type="checkbox" class="switch-input" id="chkPlShuffle" /></label>
+          </div>
+
+          <div id="plScheduleBox" class="sub-stack hidden">
+            <div class="ctrl-group"><label>Buổi sáng (06:00 – 12:00)</label><select id="selMorning"></select></div>
+            <div class="ctrl-group"><label>Buổi trưa / chiều (12:00 – 18:00)</label><select id="selAfternoon"></select></div>
+            <div class="ctrl-group"><label>Chiều tối (18:00 – 22:00)</label><select id="selEvening"></select></div>
+            <div class="ctrl-group"><label>Ban đêm (22:00 – 06:00)</label><select id="selNight"></select></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span><strong>AuraWall Studio</strong> · Styled after <em>giahuydevtrai.online</em></span>
+    <div>
+      <span id="footerHint">Đóng cửa sổ này để giải phóng 100% RAM UI — Engine vẫn chạy ngầm siêu nhẹ</span>
+    </div>
+  </footer>
+
+  <!-- Ctrl+K Command Palette Modal (Exact giahuydevtrai.online SearchPalette!) -->
+  <dialog id="paletteDialog" class="dialog">
+    <div class="dialog-surface">
+      <div class="dialog-heading">
+        <h2>Tìm kiếm &amp; Lệnh nhanh</h2>
+        <button type="button" class="button button-icon" id="btnClosePalette" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="palette-search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="paletteInput" placeholder="Gõ tên hình nền, 'freeze', 'cas', 'workshop', 'theme'…" autocomplete="off" />
+      </div>
+      <div class="palette-results" id="paletteResults" role="listbox"></div>
+      <div class="palette-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Di chuyển</span>
+        <span><kbd>Enter</kbd> Thực thi</span>
+        <span><kbd>Esc</kbd> Đóng</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Image Preview Zoom Lightbox Modal -->
+  <dialog id="zoomDialog" class="dialog image-dialog">
+    <div class="dialog-surface">
+      <div class="dialog-heading">
+        <h2 id="zoomTitle">Preview</h2>
+        <button type="button" class="button button-icon" id="btnCloseZoom" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <img id="zoomImg" alt="Wallpaper full preview" />
+    </div>
+  </dialog>
+
+  <!-- Floating Bottom Toast (Exact giahuydevtrai.online toast-slot) -->
+  <div class="toast-slot" role="status">
+    <div class="toast" id="toast">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+*.tmp
+*.log
+*.user
+*.suo
+*.pdb
+dist/AuraWallSelfTest.exe
+release/
+site/
