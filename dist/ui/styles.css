@@ -498,7 +498,8 @@ kbd {
 .float-text { display: inline-block; transform-origin: 50% 65%; animation: text-drift 11s ease-in-out infinite; }
 .float-secondary { animation-duration: 13.5s; animation-delay: -3.5s; }
 :root[data-float-paused="true"] .float-text,
-:root[data-float-paused="true"] .sticker { animation-play-state: paused !important; }
+:root[data-float-paused="true"] .sticker,
+:root[data-float-paused="true"] .pv-fact-value { animation-play-state: paused !important; }
 
 @keyframes text-drift {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-.24deg); }
@@ -656,10 +657,23 @@ button.sticker:active {
 .pv-fact-link:hover .pv-corner { background: #0d1423; color: #fff; border-color: #a9c8ff66; }
 .pv-fact-link:hover .pv-corner svg { translate: 2px -2px; }
 .pv-fact-value {
+  display: inline-block;
   font-size: clamp(1.45rem, 2.2vw, 2.15rem);
   font-weight: 820;
   letter-spacing: -.065em;
   line-height: 1.05;
+  transform-origin: 35% 60%;
+  will-change: transform;
+  animation: stat-float 6.8s ease-in-out infinite;
+}
+.pv-facts .pv-fact:nth-child(2) .pv-fact-value { animation-duration: 7.6s; animation-delay: -1.8s; }
+.pv-facts .pv-fact:nth-child(3) .pv-fact-value { animation-duration: 8.3s; animation-delay: -3.7s; }
+.pv-facts .pv-fact:nth-child(4) .pv-fact-value { animation-duration: 7.1s; animation-delay: -5.1s; }
+.pv-fact:hover .pv-fact-value { animation-play-state: paused; transform: translate3d(0, -3px, 0) scale(1.03); transition: transform .24s var(--spring); }
+@keyframes stat-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.35deg); }
+  30% { transform: translate3d(2px, -4px, 0) rotate(.55deg); }
+  65% { transform: translate3d(-1.5px, 2.5px, 0) rotate(-.45deg); }
 }
 .pv-fact-note { font-size: .74rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
 .pv-fact-primary .pv-fact-note { color: #c7daf5; }
