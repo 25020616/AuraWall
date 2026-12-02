@@ -6,7 +6,6 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.IO.Pipes;
-using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -18,202 +17,62 @@ using AuraWall.Shared;
 
 namespace AuraWall.Studio
 {
-    // Local 127.0.0.1 HTTP Range streaming server exclusively for hover-to-play video/GIF previews inside AuraWall Studio.
-    // Only serves file paths explicitly registered in AuraWall's config.json library by ID (prevents arbitrary file access).
-    // Automatically stops when Studio closes (0 MB RAM in background).
-    internal sealed class LocalMediaPreviewServer : IDisposable
+    // Fixed-length window over a FileStream for zero-copy HTTPS 206 Partial Content Range streaming inside WebView2.
+    internal sealed class RangeFileStream : Stream
     {
-        private HttpListener _listener;
-        private Thread _thread;
-        private volatile bool _running;
-        private readonly object _mapLock = new object();
-        private readonly Dictionary<string, string> _idToPath = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private readonly FileStream _inner;
+        private readonly long _start;
+        private readonly long _length;
+        private long _pos;
 
-        public int Port { get; private set; }
-        public string BaseUrl => Port > 0 ? $"http://127.0.0.1:{Port}" : "";
-
-        public void Start()
+        public RangeFileStream(string path, long start, long length)
         {
-            if (_running) return;
-            var rng = new Random();
-            for (int attempt = 0; attempt < 25; attempt++)
-            {
-                int candidate = rng.Next(49200, 64000);
-                var listener = new HttpListener();
-                listener.Prefixes.Add($"http://127.0.0.1:{candidate}/");
-                try
-                {
-                    listener.Start();
-                    _listener = listener;
-                    Port = candidate;
-                    _running = true;
-                    _thread = new Thread(ServeLoop) { IsBackground = true, Name = "AuraWall-MediaPreviewHTTP" };
-                    _thread.Start();
-                    RefreshLibraryMapFromDisk();
-                    return;
-                }
-                catch
-                {
-                    try { listener.Close(); } catch { }
-                }
-            }
+            _inner = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite, 65536);
+            _start = start;
+            _length = length;
+            _inner.Seek(start, SeekOrigin.Begin);
         }
 
-        public void RefreshLibraryMapFromDisk()
+        public override bool CanRead => true;
+        public override bool CanSeek => true;
+        public override bool CanWrite => false;
+        public override long Length => _length;
+        public override long Position
         {
-            try
-            {
-                if (!File.Exists(AppPaths.ConfigFile)) return;
-                var cfg = JsonUtil.Deserialize<AppConfig>(File.ReadAllText(AppPaths.ConfigFile));
-                if (cfg?.Library == null) return;
-                lock (_mapLock)
-                {
-                    _idToPath.Clear();
-                    foreach (var it in cfg.Library)
-                    {
-                        if (!string.IsNullOrEmpty(it.Id) && !string.IsNullOrEmpty(it.FilePath))
-                            _idToPath[it.Id] = it.FilePath;
-                    }
-                }
-            }
-            catch { }
+            get => _pos;
+            set => Seek(value, SeekOrigin.Begin);
         }
 
-        public void UpdateLibraryMapFromJson(string jsonPayload)
+        public override int Read(byte[] buffer, int offset, int count)
         {
-            if (string.IsNullOrWhiteSpace(jsonPayload)) { RefreshLibraryMapFromDisk(); return; }
-            try
-            {
-                var obj = JsonUtil.Deserialize<Dictionary<string, object>>(jsonPayload);
-                if (obj.ContainsKey("config")) RefreshLibraryMapFromDisk();
-                else if (obj.ContainsKey("library")) RefreshLibraryMapFromDisk();
-            }
-            catch { RefreshLibraryMapFromDisk(); }
+            long rem = _length - _pos;
+            if (rem <= 0) return 0;
+            int toRead = (int)Math.Min(count, rem);
+            int read = _inner.Read(buffer, offset, toRead);
+            _pos += read;
+            return read;
         }
 
-        private void ServeLoop()
+        public override long Seek(long offset, SeekOrigin origin)
         {
-            while (_running && _listener != null && _listener.IsListening)
-            {
-                try
-                {
-                    var ctx = _listener.GetContext();
-                    ThreadPool.QueueUserWorkItem(_ => HandleRequest(ctx));
-                }
-                catch
-                {
-                    if (!_running) break;
-                }
-            }
+            long next = origin == SeekOrigin.Begin ? offset
+                : origin == SeekOrigin.Current ? _pos + offset
+                : _length + offset;
+            if (next < 0) next = 0;
+            if (next > _length) next = _length;
+            _pos = next;
+            _inner.Seek(_start + _pos, SeekOrigin.Begin);
+            return _pos;
         }
 
-        private void HandleRequest(HttpListenerContext ctx)
+        public override void Flush() { }
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+        protected override void Dispose(bool disposing)
         {
-            try
-            {
-                var req = ctx.Request;
-                var resp = ctx.Response;
-                resp.Headers["Access-Control-Allow-Origin"] = "*";
-                resp.Headers["Accept-Ranges"] = "bytes";
-
-                if (req.HttpMethod == "OPTIONS")
-                {
-                    resp.StatusCode = 204;
-                    resp.Close();
-                    return;
-                }
-
-                string id = req.QueryString["id"] ?? "";
-                string filePath = null;
-                lock (_mapLock) _idToPath.TryGetValue(id, out filePath);
-                if (string.IsNullOrEmpty(filePath))
-                {
-                    RefreshLibraryMapFromDisk();
-                    lock (_mapLock) _idToPath.TryGetValue(id, out filePath);
-                }
-
-                if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
-                {
-                    resp.StatusCode = 404;
-                    resp.Close();
-                    return;
-                }
-
-                resp.ContentType = GetMimeType(Path.GetExtension(filePath));
-                var fi = new FileInfo(filePath);
-                long totalLen = fi.Length;
-                long start = 0;
-                long end = totalLen - 1;
-                bool isRange = false;
-
-                string rangeHdr = req.Headers["Range"];
-                if (!string.IsNullOrEmpty(rangeHdr) && rangeHdr.StartsWith("bytes=", StringComparison.OrdinalIgnoreCase))
-                {
-                    string[] parts = rangeHdr.Substring(6).Split('-');
-                    if (parts.Length >= 1 && long.TryParse(parts[0], out long s)) start = Math.Max(0, s);
-                    if (parts.Length >= 2 && long.TryParse(parts[1], out long e) && e < totalLen) end = e;
-                    if (start > end || start >= totalLen)
-                    {
-                        resp.StatusCode = 416;
-                        resp.Headers["Content-Range"] = $"bytes */{totalLen}";
-                        resp.Close();
-                        return;
-                    }
-                    // Cap single chunk to 2 MB so hover previews start instantaneously with minimal RAM
-                    if (end - start + 1 > 2 * 1024 * 1024)
-                        end = Math.Min(totalLen - 1, start + 2 * 1024 * 1024 - 1);
-                    isRange = true;
-                }
-
-                long toSend = end - start + 1;
-                resp.StatusCode = isRange ? 206 : 200;
-                if (isRange) resp.Headers["Content-Range"] = $"bytes {start}-{end}/{totalLen}";
-                resp.ContentLength64 = toSend;
-
-                using (var fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                {
-                    fs.Seek(start, SeekOrigin.Begin);
-                    byte[] buf = new byte[65536];
-                    long remaining = toSend;
-                    while (remaining > 0 && _running)
-                    {
-                        int read = fs.Read(buf, 0, (int)Math.Min(buf.Length, remaining));
-                        if (read <= 0) break;
-                        resp.OutputStream.Write(buf, 0, read);
-                        remaining -= read;
-                    }
-                }
-                resp.OutputStream.Close();
-            }
-            catch
-            {
-                try { ctx.Response.Abort(); } catch { }
-            }
-        }
-
-        private static string GetMimeType(string ext)
-        {
-            switch ((ext ?? "").ToLowerInvariant())
-            {
-                case ".mp4": case ".m4v": return "video/mp4";
-                case ".webm": return "video/webm";
-                case ".mkv": return "video/x-matroska";
-                case ".mov": return "video/quicktime";
-                case ".wmv": return "video/x-ms-wmv";
-                case ".avi": return "video/x-msvideo";
-                case ".gif": return "image/gif";
-                case ".webp": return "image/webp";
-                case ".png": return "image/png";
-                case ".jpg": case ".jpeg": return "image/jpeg";
-                default: return "application/octet-stream";
-            }
-        }
-
-        public void Dispose()
-        {
-            _running = false;
-            try { _listener?.Stop(); _listener?.Close(); } catch { }
-            _listener = null;
+            if (disposing) _inner.Dispose();
+            base.Dispose(disposing);
         }
     }
 
@@ -239,11 +98,7 @@ namespace AuraWall.Studio
                 Application.SetCompatibleTextRenderingDefault(false);
 
                 EnsureEngineRunning();
-                using (var mediaServer = new LocalMediaPreviewServer())
-                {
-                    mediaServer.Start();
-                    Application.Run(new StudioForm(mediaServer));
-                }
+                Application.Run(new StudioForm());
             }
         }
 
@@ -297,11 +152,11 @@ namespace AuraWall.Studio
         {
             private readonly WebView2 _webView;
             private readonly string _uiDir;
-            private readonly LocalMediaPreviewServer _mediaServer;
+            private readonly object _mediaLock = new object();
+            private readonly Dictionary<string, string> _mediaById = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-            public StudioForm(LocalMediaPreviewServer mediaServer)
+            public StudioForm()
             {
-                _mediaServer = mediaServer;
                 Text = "AuraWall Studio — Next-Gen Live Wallpaper Engine";
                 Width = 1280;
                 Height = 820;
@@ -323,6 +178,7 @@ namespace AuraWall.Studio
                 };
                 Controls.Add(_webView);
 
+                RefreshMediaMapFromDisk();
                 Load += OnFormLoad;
                 DragEnter += OnDragEnter;
                 DragDrop += OnDragDrop;
@@ -339,10 +195,30 @@ namespace AuraWall.Studio
                 try
                 {
                     int dark = isDark ? 1 : 0;
-                    DwmSetWindowAttribute(Handle, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, ref dark, sizeof(int));
+                    DwmSetWindowAttribute(Handle, 20, ref dark, sizeof(int));
                     int bgColor = isDark ? 0x00180E0A : 0x00FBF5F2;
-                    DwmSetWindowAttribute(Handle, 35 /* DWMWA_CAPTION_COLOR */, ref bgColor, sizeof(int));
+                    DwmSetWindowAttribute(Handle, 35, ref bgColor, sizeof(int));
                     BackColor = isDark ? Color.FromArgb(10, 14, 24) : Color.FromArgb(242, 245, 251);
+                }
+                catch { }
+            }
+
+            private void RefreshMediaMapFromDisk()
+            {
+                try
+                {
+                    if (!File.Exists(AppPaths.ConfigFile)) return;
+                    var cfg = JsonUtil.Deserialize<AppConfig>(File.ReadAllText(AppPaths.ConfigFile));
+                    if (cfg?.Library == null) return;
+                    lock (_mediaLock)
+                    {
+                        _mediaById.Clear();
+                        foreach (var it in cfg.Library)
+                        {
+                            if (!string.IsNullOrEmpty(it.Id) && !string.IsNullOrEmpty(it.FilePath))
+                                _mediaById[it.Id] = it.FilePath;
+                        }
+                    }
                 }
                 catch { }
             }
@@ -363,13 +239,114 @@ namespace AuraWall.Studio
                     core.SetVirtualHostNameToFolderMapping("app.aurawall.local", _uiDir, CoreWebView2HostResourceAccessKind.Allow);
                     core.SetVirtualHostNameToFolderMapping("cache.aurawall.local", Path.Combine(AppPaths.DataDir, "cache"), CoreWebView2HostResourceAccessKind.Allow);
 
+                    // Native HTTPS virtual media handler (zero Mixed Content, zero open TCP ports, full 206 byte-Range video streaming!)
+                    core.AddWebResourceRequestedFilter("https://media.aurawall.local/*", CoreWebView2WebResourceContext.All);
+                    core.WebResourceRequested += OnMediaResourceRequested;
+
                     core.WebMessageReceived += OnWebMessageReceived;
-                    string mediaQuery = string.IsNullOrEmpty(_mediaServer?.BaseUrl) ? "" : ("?mediaBase=" + Uri.EscapeDataString(_mediaServer.BaseUrl));
-                    core.Navigate("https://app.aurawall.local/index.html" + mediaQuery);
+                    core.Navigate("https://app.aurawall.local/index.html");
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Failed to initialize AuraWall Studio UI:\n" + ex.Message, "AuraWall Studio", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+
+            private void OnMediaResourceRequested(object sender, CoreWebView2WebResourceRequestedEventArgs e)
+            {
+                try
+                {
+                    var uri = new Uri(e.Request.Uri);
+                    string id = ParseQueryParam(uri.Query, "id");
+                    string filePath = null;
+                    lock (_mediaLock) _mediaById.TryGetValue(id, out filePath);
+                    if (string.IsNullOrEmpty(filePath))
+                    {
+                        RefreshMediaMapFromDisk();
+                        lock (_mediaLock) _mediaById.TryGetValue(id, out filePath);
+                    }
+
+                    if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
+                    {
+                        e.Response = _webView.CoreWebView2.Environment.CreateWebResourceResponse(null, 404, "Not Found", "Access-Control-Allow-Origin: *");
+                        return;
+                    }
+
+                    var fi = new FileInfo(filePath);
+                    long totalLen = fi.Length;
+                    long start = 0;
+                    long end = totalLen - 1;
+                    bool isRange = false;
+
+                    string rangeHdr = null;
+                    try
+                    {
+                        if (e.Request.Headers.Contains("Range"))
+                            rangeHdr = e.Request.Headers.GetHeader("Range");
+                    }
+                    catch { }
+
+                    if (!string.IsNullOrEmpty(rangeHdr) && rangeHdr.StartsWith("bytes=", StringComparison.OrdinalIgnoreCase))
+                    {
+                        string[] parts = rangeHdr.Substring(6).Split('-');
+                        if (parts.Length >= 1 && long.TryParse(parts[0], out long s)) start = Math.Max(0, s);
+                        if (parts.Length >= 2 && long.TryParse(parts[1], out long en) && en < totalLen) end = en;
+                        if (start >= totalLen) start = 0;
+                        if (end < start) end = totalLen - 1;
+                        // Cap per-request slice to 4 MB so hover preview starts instantaneously with low memory
+                        if (end - start + 1 > 4 * 1024 * 1024)
+                            end = Math.Min(totalLen - 1, start + 4 * 1024 * 1024 - 1);
+                        isRange = true;
+                    }
+
+                    long sliceLen = end - start + 1;
+                    string mime = GetMimeType(Path.GetExtension(filePath));
+                    var headers = new StringBuilder();
+                    headers.AppendLine("Content-Type: " + mime);
+                    headers.AppendLine("Accept-Ranges: bytes");
+                    headers.AppendLine("Access-Control-Allow-Origin: *");
+                    headers.AppendLine("Content-Length: " + sliceLen);
+                    if (isRange)
+                        headers.AppendLine($"Content-Range: bytes {start}-{end}/{totalLen}");
+
+                    var stream = new RangeFileStream(filePath, start, sliceLen);
+                    e.Response = _webView.CoreWebView2.Environment.CreateWebResourceResponse(
+                        stream, isRange ? 206 : 200, isRange ? "Partial Content" : "OK", headers.ToString());
+                }
+                catch
+                {
+                    try { e.Response = _webView.CoreWebView2.Environment.CreateWebResourceResponse(null, 500, "Error", ""); } catch { }
+                }
+            }
+
+            private static string ParseQueryParam(string query, string name)
+            {
+                if (string.IsNullOrEmpty(query)) return "";
+                string q = query.TrimStart('?');
+                foreach (var pair in q.Split('&'))
+                {
+                    int eq = pair.IndexOf('=');
+                    if (eq > 0 && string.Equals(pair.Substring(0, eq), name, StringComparison.OrdinalIgnoreCase))
+                        return Uri.UnescapeDataString(pair.Substring(eq + 1));
+                }
+                return "";
+            }
+
+            private static string GetMimeType(string ext)
+            {
+                switch ((ext ?? "").ToLowerInvariant())
+                {
+                    case ".mp4": case ".m4v": return "video/mp4";
+                    case ".webm": return "video/webm";
+                    case ".mkv": return "video/x-matroska";
+                    case ".mov": return "video/quicktime";
+                    case ".wmv": return "video/x-ms-wmv";
+                    case ".avi": return "video/x-msvideo";
+                    case ".gif": return "image/gif";
+                    case ".webp": return "image/webp";
+                    case ".png": return "image/png";
+                    case ".jpg": case ".jpeg": return "image/jpeg";
+                    default: return "application/octet-stream";
                 }
             }
 
@@ -389,7 +366,7 @@ namespace AuraWall.Studio
                         if (picked.Count > 0)
                         {
                             var ipcResp = await Task.Run(() => SendIpc("import_files", JsonUtil.Serialize(picked), 15000));
-                            _mediaServer?.RefreshLibraryMapFromDisk();
+                            RefreshMediaMapFromDisk();
                             ReplyToWeb(reqId, ipcResp);
                         }
                         else
@@ -433,7 +410,7 @@ namespace AuraWall.Studio
                         return r;
                     });
                     if (resp.Ok && (action == "get_state" || action == "scan_workshop" || action == "import_files"))
-                        _mediaServer?.UpdateLibraryMapFromJson(resp.Data);
+                        RefreshMediaMapFromDisk();
                     ReplyToWeb(reqId, resp);
                 }
                 catch (Exception ex)
@@ -489,7 +466,7 @@ namespace AuraWall.Studio
                 var resp = await Task.Run(() => SendIpc("import_files", JsonUtil.Serialize(list), 20000));
                 if (resp.Ok)
                 {
-                    _mediaServer?.RefreshLibraryMapFromDisk();
+                    RefreshMediaMapFromDisk();
                     ReplyToWeb("__push_library_refresh", resp);
                 }
             }

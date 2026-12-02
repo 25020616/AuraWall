@@ -10,33 +10,250 @@
   let paletteMatches = [];
 
   const $ = (id) => document.getElementById(id);
-  const MEDIA_BASE = new URLSearchParams(window.location.search).get("mediaBase") || "";
   let activePreviewCleanup = null;
 
   function mediaPreviewUrl(itemId) {
-    if (!MEDIA_BASE || !itemId) return "";
-    return `${MEDIA_BASE}/media?id=${encodeURIComponent(itemId)}`;
+    if (!itemId) return "";
+    return `https://media.aurawall.local/item?id=${encodeURIComponent(itemId)}`;
   }
 
-  // Smooth zero-bloat hover-to-play preview for Video & GIF cards (and #01 Featured Video!)
-  function attachHoverVideoPreview(containerEl, mountEl, item) {
+  // Real-time 60fps WebGL Shader Preview Engine for all 6 built-in 4K shaders!
+  const SHADER_PRESET_IDS = { aurora: 0, cyberpunk: 1, nebula: 2, silk: 3, rainy: 4, starfield: 5 };
+  const GL_VS = `attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; vUv.y = 1.0 - vUv.y; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+  const GL_FS = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform float uTime;
+    uniform vec2 uRes;
+    uniform int uPreset;
+    float hash21(vec2 p){ p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 34.5); return fract(p.x * p.y); }
+    float noise(vec2 p){
+      vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash21(i), hash21(i+vec2(1.0,0.0)), f.x), mix(hash21(i+vec2(0.0,1.0)), hash21(i+vec2(1.0,1.0)), f.x), f.y);
+    }
+    float fbm(vec2 p){
+      float v = 0.0, a = 0.5; mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
+      for(int i=0;i<4;i++){ v += a * noise(p); p = r * p * 2.02; a *= 0.5; }
+      return v;
+    }
+    vec3 rAurora(vec2 uv, float asp){
+      vec2 p = vec2((uv.x - 0.5)*asp, 1.0 - uv.y);
+      float h = 0.28; bool lake = p.y < h;
+      vec2 sp = lake ? vec2(p.x + sin((h+(h-p.y))*40.0 + uTime*3.0)*0.008, h + (h-p.y)*1.15) : p;
+      vec3 sky = mix(vec3(0.02,0.07,0.14), vec3(0.01,0.02,0.06), clamp((sp.y-h)*1.6,0.0,1.0));
+      vec2 st = sp * 52.0; float sr = hash21(floor(st));
+      if(sr > 0.94 && sp.y > h + 0.04){
+        vec2 j = (vec2(fract(sr*19.3), fract(sr*57.1)) - 0.5)*0.7;
+        sky += vec3(0.85,0.93,1.0) * smoothstep(0.16,0.01,length(fract(st)-0.5-j)) * (0.55+0.45*sin(uTime*3.5+sr*90.0));
+      }
+      vec3 au = vec3(0.0);
+      for(int i=0;i<3;i++){
+        float fi = float(i);
+        float x = sp.x*(1.3+fi*0.35) + uTime*(0.24+fi*0.09);
+        float w = sin(x*2.3 + sin(x*1.1 - uTime*0.8))*0.11 + fbm(vec2(x*1.5, uTime*0.3+fi))*0.18;
+        float d = sp.y - (0.50 + fi*0.08 + w);
+        float cur = exp(-abs(d)*(9.0-fi)) * smoothstep(-0.12,0.02,d) * smoothstep(0.45,0.0,d);
+        float rays = 0.65 + 0.35*sin(sp.x*32.0 + fi*5.0 + uTime*1.4);
+        vec3 rc = mix(vec3(0.08,0.95,0.58), mix(vec3(0.22,0.65,1.0), vec3(0.65,0.25,0.95), clamp(d*3.5+fi*0.2,0.0,1.0)), clamp(d*4.5+0.2,0.0,1.0));
+        au += rc * cur * rays * 0.62;
+      }
+      vec3 c = sky + au;
+      float m = h + 0.02 + fbm(vec2(p.x*3.2+1.5, 0.4))*0.14;
+      if(!lake && p.y < m) c = vec3(0.01,0.02,0.04);
+      if(lake) c *= 0.68;
+      return clamp(c, 0.0, 1.0);
+    }
+    vec3 rCyber(vec2 uv, float asp){
+      vec2 p = vec2((uv.x - 0.5)*asp, 1.0 - uv.y); float h = 0.44; vec3 c = vec3(0.0);
+      if(p.y >= h){
+        float ky = (p.y - h)/(1.0 - h);
+        c = mix(vec3(0.95,0.18,0.55), vec3(0.04,0.02,0.14), pow(ky, 0.58));
+        vec2 sunP = vec2(0.0, h + 0.19); float sr = 0.20; float d = length(p - sunP);
+        if(d < sr){
+          float sy = clamp((p.y - (sunP.y - sr))/(2.0*sr), 0.0, 1.0);
+          vec3 sc = mix(vec3(1.0,0.12,0.48), vec3(1.0,0.88,0.24), sy);
+          float cut = step(0.15, sy) * step(sin((p.y-h)*130.0 - uTime*5.0), mix(0.85,-0.65,sy));
+          c = mix(c, sc, 1.0 - cut*(1.0 - smoothstep(0.55,0.85,sy)));
+        }
+        c += vec3(1.0,0.22,0.55)*exp(-d*5.5)*0.45;
+        float ridge = h + (0.02 + 0.11*abs(sin(p.x*2.5))*fbm(vec2(p.x*4.5, 2.0)))*smoothstep(0.12,0.48,abs(p.x));
+        if(p.y < ridge) c = vec3(0.03,0.015,0.08) + vec3(0.15,0.95,1.0)*smoothstep(0.012,0.0,ridge-p.y)*1.2;
+      } else {
+        float z = 0.28 / max(h - p.y, 0.012);
+        float gx = p.x * z, gz = z - uTime * 3.8;
+        float lx = smoothstep(0.08, 0.0, abs(fract(gx*0.85+0.5)-0.5));
+        float lz = smoothstep(0.09, 0.0, abs(fract(gz*0.55+0.5)-0.5));
+        float g = max(lx, lz) * exp(-z * 0.075);
+        vec3 grd = mix(vec3(0.02,0.01,0.06), vec3(0.24,0.04,0.24), exp(-(h-p.y)*9.0));
+        c = grd + mix(vec3(0.95,0.15,0.72), vec3(0.12,0.92,1.0), 0.5+0.5*sin(gx*0.4)) * g * 1.3;
+      }
+      return clamp(c + vec3(1.0,0.28,0.75)*exp(-abs(p.y-h)*32.0)*0.75, 0.0, 1.0);
+    }
+    vec3 rNebula(vec2 uv, float asp){
+      vec2 p = vec2((uv.x - 0.5)*asp, uv.y - 0.5); float t = uTime * 0.22;
+      vec2 q = vec2(fbm(p*2.2+vec2(t,-t*0.7)), fbm(p*2.2+vec2(4.2-t*0.5,1.8)));
+      float f = fbm(p*2.6 + q*1.9 + vec2(t*0.5, t*0.3));
+      float f2 = fbm(p*4.2 - q*1.3 - t*0.4);
+      vec3 c = vec3(0.014,0.018,0.045);
+      c = mix(c, vec3(0.28,0.09,0.54), smoothstep(0.18,0.65,f));
+      c = mix(c, vec3(0.07,0.55,0.85), smoothstep(0.32,0.78,f2*q.x*1.75));
+      c += vec3(1.0,0.36,0.62)*pow(smoothstep(0.45,0.92,f*q.y*1.65),1.8)*0.95;
+      vec2 sp = (p + vec2(uTime*0.03, 0.0)) * 32.0; float r = hash21(floor(sp));
+      if(r > 0.92){
+        vec2 off = (vec2(fract(r*19.1), fract(r*47.3))-0.5)*0.6;
+        c += vec3(0.85,0.92,1.0)*smoothstep(0.18,0.01,length(fract(sp)-0.5-off))*(0.6+0.4*sin(uTime*4.0+r*50.0));
+      }
+      return clamp(c, 0.0, 1.0);
+    }
+    vec3 rSilk(vec2 uv, float asp){
+      vec2 p = vec2((uv.x - 0.5)*asp, uv.y - 0.5); float t = uTime * 0.65;
+      for(int i=1;i<=4;i++){
+        float fi = float(i);
+        p.x += 0.32/fi * sin(fi*2.8*p.y + t + 0.4*fi);
+        p.y += 0.28/fi * cos(fi*2.4*p.x - t*0.85 + 0.6*fi);
+      }
+      float w = sin(p.x*3.1 + p.y*2.6 + t*0.5);
+      float sh = pow(0.5+0.5*sin(p.x*5.0 - p.y*4.0), 3.0);
+      vec3 c = mix(vec3(0.03,0.05,0.12), vec3(0.06,0.54,0.78), 0.5+0.5*w);
+      c = mix(c, vec3(0.46,0.18,0.78), smoothstep(-0.3,0.8,sin(p.y*3.0-t*0.4)));
+      c = mix(c, vec3(0.88,0.34,0.62), sh*0.42);
+      return clamp(c + vec3(0.65,0.88,1.0)*pow(sh,3.0)*0.32, 0.0, 1.0);
+    }
+    vec3 rRainy(vec2 uv, float asp){
+      vec2 p = vec2(uv.x*asp, uv.y);
+      vec3 bg = mix(vec3(0.04,0.06,0.14), vec3(0.02,0.025,0.06), uv.y);
+      for(int i=0;i<10;i++){
+        float fi = float(i);
+        vec2 ctr = vec2(fract(sin(fi*78.23+1.2)*43758.5)*asp, 0.16+0.70*fract(sin(fi*19.91+0.5)*19432.1));
+        ctr.x += sin(uTime*0.6+fi)*0.04;
+        float rad = 0.09+0.11*fract(fi*0.43);
+        float bk = smoothstep(rad, rad*0.38, length(p-ctr));
+        vec3 bc = mod(fi,3.0)<0.5 ? vec3(1.0,0.52,0.22) : (mod(fi,3.0)<1.5 ? vec3(0.16,0.80,1.0) : vec3(0.95,0.28,0.68));
+        bg += bc * bk * 0.42;
+      }
+      vec3 rf = vec3(0.0);
+      for(int l=0;l<2;l++){
+        float fl = float(l); vec2 st = p * vec2(8.5+fl*6.0, 2.2+fl*1.4);
+        float cr = hash21(vec2(floor(st.x), fl*17.3));
+        st.y -= uTime*(0.85+0.65*cr) + cr*14.0;
+        vec2 id = floor(st), f = fract(st)-0.5; float rnd = hash21(id+fl*53.7);
+        if(rnd > 0.44){
+          float xo = (fract(rnd*29.1)-0.5)*0.48, yo = (fract(rnd*61.7)-0.5)*0.32;
+          vec2 dp = vec2(f.x-xo, (f.y-yo)*2.2); float dr = smoothstep(0.22,0.06,length(dp));
+          float hi = smoothstep(0.10,0.01,length(dp-vec2(-0.05,-0.07)))*dr;
+          float tr = smoothstep(0.055,0.008,abs(f.x-xo))*smoothstep(yo,yo-0.48,f.y)*smoothstep(yo-0.55,yo-0.12,f.y)*0.25;
+          rf += (bg*1.4 + vec3(0.45,0.78,1.0))*(dr*0.45 + tr) + vec3(0.95,0.98,1.0)*hi*0.75;
+        }
+      }
+      return clamp(bg + rf, 0.0, 1.0);
+    }
+    vec3 rStarfield(vec2 uv, float asp){
+      vec2 p = vec2((uv.x-0.5)*asp, uv.y-0.5);
+      vec3 c = mix(vec3(0.025,0.035,0.075), vec3(0.07,0.04,0.12), uv.y);
+      c += vec3(0.15,0.35,0.65)*exp(-abs(p.x*0.7+p.y*0.9-0.15*sin(uTime*0.8))*4.5)*0.38;
+      for(int l=0;l<3;l++){
+        float fl = float(l); vec2 st = p*(3.8+fl*3.0) + vec2(uTime*(0.28+fl*0.12), -uTime*(0.2+fl*0.09));
+        vec2 id = floor(st), f = fract(st)-0.5; float r = hash21(id+fl*27.3);
+        if(r > 0.50){
+          vec2 off = vec2(sin(uTime*1.2+r*20.0), cos(uTime*1.1+r*31.0))*0.24;
+          float rad = 0.12+0.15*fract(r*7.1);
+          vec3 oc = mix(vec3(0.28,0.85,1.0), vec3(0.95,0.55,0.88), fract(r*13.7));
+          c += oc * smoothstep(rad, rad*0.12, length(f-off)) * (0.42-fl*0.08);
+        }
+      }
+      return clamp(c, 0.0, 1.0);
+    }
+    void main(){
+      float asp = uRes.x / max(uRes.y, 1.0);
+      vec3 col = (uPreset==0) ? rAurora(vUv, asp)
+               : (uPreset==1) ? rCyber(vUv, asp)
+               : (uPreset==2) ? rNebula(vUv, asp)
+               : (uPreset==3) ? rSilk(vUv, asp)
+               : (uPreset==4) ? rRainy(vUv, asp)
+               : rStarfield(vUv, asp);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function startWebGLShaderPreview(mountEl, presetName, onReady) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "wp-hover-video";
+    canvas.width = 420;
+    canvas.height = 236;
+    mountEl.appendChild(canvas);
+
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, preserveDrawingBuffer: false });
+    if (!gl) { canvas.remove(); return () => {}; }
+
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, GL_VS));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, GL_FS));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uTime = gl.getUniformLocation(prog, "uTime");
+    const uRes = gl.getUniformLocation(prog, "uRes");
+    const uPreset = gl.getUniformLocation(prog, "uPreset");
+    const presetId = SHADER_PRESET_IDS[(presetName || "").toLowerCase()] ?? 0;
+
+    let rafId = 0;
+    let alive = true;
+    const t0 = performance.now();
+    let shown = false;
+
+    const frame = (now) => {
+      if (!alive) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(uTime, (now - t0) * 0.001 + 2.4);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1i(uPreset, presetId);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!shown) {
+        shown = true;
+        canvas.classList.add("is-playing");
+        if (onReady) onReady();
+      }
+      rafId = requestAnimationFrame(frame);
+    };
+    rafId = requestAnimationFrame(frame);
+
+    return () => {
+      alive = false;
+      cancelAnimationFrame(rafId);
+      try { gl.getExtension("WEBGL_lose_context")?.loseContext(); } catch {}
+      canvas.remove();
+    };
+  }
+
+  // Smooth zero-bloat hover-to-play live preview for ALL wallpaper types (Video, Shader 4K, GIF, Image)!
+  function attachHoverVideoPreview(containerEl, mountEl, item, signal) {
     if (!containerEl || !mountEl || !item) return;
-    const isVideo = item.Type === "Video";
-    const isGif = item.Type === "Gif";
-    if (!isVideo && !isGif) return;
-    const url = mediaPreviewUrl(item.Id);
-    if (!url) return;
 
     let delayTimer = null;
     let videoEl = null;
     let gifImgEl = null;
+    let stopShader = null;
     let pillEl = null;
     let barEl = null;
 
     const stopPreview = () => {
       clearTimeout(delayTimer);
       delayTimer = null;
-      containerEl.classList.remove("is-previewing");
+      containerEl.classList.remove("is-previewing", "is-image-previewing");
+      if (stopShader) { stopShader(); stopShader = null; }
       if (videoEl) {
         try { videoEl.pause(); videoEl.removeAttribute("src"); videoEl.load(); } catch {}
         videoEl.remove();
@@ -52,16 +269,27 @@
       if (activePreviewCleanup === stopPreview) activePreviewCleanup = null;
     };
 
+    if (signal) signal.addEventListener("abort", stopPreview);
+
     const startPreview = () => {
       if (activePreviewCleanup && activePreviewCleanup !== stopPreview) activePreviewCleanup();
       activePreviewCleanup = stopPreview;
 
+      const badgeText = item.Type === "Shader" ? "LIVE SHADER"
+        : (item.Type === "Video" ? "VIDEO PREVIEW"
+        : (item.Type === "Gif" ? "GIF PREVIEW" : "LIVE MOTION"));
+
       pillEl = document.createElement("span");
       pillEl.className = "wp-preview-pill";
-      pillEl.innerHTML = `<span class="dot-live"></span><span>PREVIEW</span>`;
+      pillEl.innerHTML = `<span class="dot-live"></span><span>${badgeText}</span>`;
       mountEl.appendChild(pillEl);
 
-      if (isVideo) {
+      if (item.Type === "Shader") {
+        stopShader = startWebGLShaderPreview(mountEl, item.ShaderPreset, () => {
+          containerEl.classList.add("is-previewing");
+        });
+      } else if (item.Type === "Video") {
+        const url = mediaPreviewUrl(item.Id);
         barEl = document.createElement("span");
         barEl.className = "wp-preview-bar";
         barEl.innerHTML = `<i></i>`;
@@ -72,7 +300,7 @@
         videoEl.muted = true;
         videoEl.loop = true;
         videoEl.playsInline = true;
-        videoEl.preload = "metadata";
+        videoEl.preload = "auto";
         videoEl.src = url;
 
         videoEl.addEventListener("playing", () => {
@@ -90,23 +318,26 @@
         mountEl.appendChild(videoEl);
         const p = videoEl.play();
         if (p && typeof p.catch === "function") p.catch(() => {});
-      } else if (isGif) {
+      } else if (item.Type === "Gif") {
         gifImgEl = document.createElement("img");
         gifImgEl.className = "wp-hover-video";
-        gifImgEl.src = url;
+        gifImgEl.src = mediaPreviewUrl(item.Id);
         gifImgEl.onload = () => {
           if (gifImgEl) gifImgEl.classList.add("is-playing");
           containerEl.classList.add("is-previewing");
         };
         mountEl.appendChild(gifImgEl);
+      } else {
+        containerEl.classList.add("is-previewing", "is-image-previewing");
       }
     };
 
+    const opts = signal ? { signal } : undefined;
     containerEl.addEventListener("pointerenter", () => {
       clearTimeout(delayTimer);
-      delayTimer = setTimeout(startPreview, 110);
-    });
-    containerEl.addEventListener("pointerleave", stopPreview);
+      delayTimer = setTimeout(startPreview, 90);
+    }, opts);
+    containerEl.addEventListener("pointerleave", stopPreview, opts);
   }
 
   // Persist Studio-only UI preferences (theme & floating motion)
@@ -623,54 +854,13 @@
     $("btnUpscale2KHero").classList.toggle("hidden", !showUp);
     $("btnUpscale4KHero").classList.toggle("hidden", !showUp);
 
-    // Re-wire hover-to-play video preview on #01 Featured Preview card too!
+    // Re-wire unified hover-to-play preview (Shader 60fps WebGL / Video HTTPS / GIF / Image!) on #01 Featured card too!
     const featWrap = $("btnPreviewZoom")?.parentElement;
     if (featWrap) {
       if (featWrap._hoverAbort) featWrap._hoverAbort.abort();
       const ac = new AbortController();
       featWrap._hoverAbort = ac;
-      if (it.Type === "Video" || it.Type === "Gif") {
-        let timer = null, vid = null, pill = null, bar = null;
-        const cleanup = () => {
-          clearTimeout(timer);
-          featWrap.classList.remove("is-previewing");
-          if (vid) { try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch {} vid.remove(); vid = null; }
-          if (pill) { pill.remove(); pill = null; }
-          if (bar) { bar.remove(); bar = null; }
-        };
-        ac.signal.addEventListener("abort", cleanup);
-        featWrap.addEventListener("pointerenter", () => {
-          const u = mediaPreviewUrl(it.Id);
-          if (!u) return;
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            const target = $("btnPreviewZoom");
-            pill = document.createElement("span");
-            pill.className = "wp-preview-pill";
-            pill.innerHTML = `<span class="dot-live"></span><span>PREVIEW</span>`;
-            featWrap.appendChild(pill);
-            if (it.Type === "Video") {
-              bar = document.createElement("span");
-              bar.className = "wp-preview-bar";
-              bar.innerHTML = `<i></i>`;
-              target.appendChild(bar);
-              vid = document.createElement("video");
-              vid.className = "wp-hover-video";
-              vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "metadata"; vid.src = u;
-              vid.addEventListener("playing", () => { if (vid) vid.classList.add("is-playing"); featWrap.classList.add("is-previewing"); });
-              vid.addEventListener("timeupdate", () => { if (vid && bar && vid.duration > 0) bar.firstChild.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100).toFixed(1)}%`; });
-              target.appendChild(vid);
-              const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {});
-            } else {
-              vid = document.createElement("img");
-              vid.className = "wp-hover-video"; vid.src = u;
-              vid.onload = () => { if (vid) vid.classList.add("is-playing"); featWrap.classList.add("is-previewing"); };
-              target.appendChild(vid);
-            }
-          }, 110);
-        }, { signal: ac.signal });
-        featWrap.addEventListener("pointerleave", cleanup, { signal: ac.signal });
-      }
+      attachHoverVideoPreview(featWrap, $("btnPreviewZoom"), it, ac.signal);
     }
   }
 

@@ -499,7 +499,13 @@ kbd {
 .float-secondary { animation-duration: 13.5s; animation-delay: -3.5s; }
 :root[data-float-paused="true"] .float-text,
 :root[data-float-paused="true"] .sticker,
-:root[data-float-paused="true"] .pv-fact-value { animation-play-state: paused !important; }
+:root[data-float-paused="true"] .pv-fact,
+:root[data-float-paused="true"] .pv-fact-value,
+:root[data-float-paused="true"] .pv-featured,
+:root[data-float-paused="true"] .pv-command,
+:root[data-float-paused="true"] .library-bento,
+:root[data-float-paused="true"] .panel-card,
+:root[data-float-paused="true"] .page-actions .button { animation-play-state: paused !important; }
 
 @keyframes text-drift {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-.24deg); }
@@ -587,13 +593,95 @@ button.sticker:active {
   color: #c7dfff;
 }
 
-/* 4 Bento KPI Fact Cards (Exact giahuydevtrai.online pv-facts!) */
+/* 4 Bento KPI Fact Cards — Whole-Frame Choreographed Zero-G Float! */
 .pv-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
 }
-.pv-fact { position: relative; isolation: isolate; overflow: clip; }
+.pv-fact {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  will-change: transform;
+  animation: frame-float-a 7.6s ease-in-out infinite;
+}
+.pv-facts .pv-fact:nth-child(2) { animation-name: frame-float-b; animation-duration: 8.8s; animation-delay: -2.1s; }
+.pv-facts .pv-fact:nth-child(3) { animation-name: frame-float-c; animation-duration: 8.1s; animation-delay: -4.3s; }
+.pv-facts .pv-fact:nth-child(4) { animation-name: frame-float-d; animation-duration: 9.3s; animation-delay: -6.2s; }
+.pv-fact:hover, .pv-fact:focus-within {
+  animation-play-state: paused;
+  translate: 0 -5px;
+  box-shadow: 0 16px 34px #1d438c40;
+}
+
+@keyframes frame-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.35deg); }
+  35% { transform: translate3d(2px, -5.5px, 0) rotate(.45deg); }
+  70% { transform: translate3d(-1.5px, 3px, 0) rotate(-.3deg); }
+}
+@keyframes frame-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(.35deg); }
+  38% { transform: translate3d(-2px, -5px, 0) rotate(-.45deg); }
+  72% { transform: translate3d(2px, 3.5px, 0) rotate(.38deg); }
+}
+@keyframes frame-float-c {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.25deg); }
+  33% { transform: translate3d(1.8px, 3.5px, 0) rotate(.4deg); }
+  68% { transform: translate3d(-2px, -5.5px, 0) rotate(-.4deg); }
+}
+@keyframes frame-float-d {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(.3deg); }
+  40% { transform: translate3d(-1.8px, -4.5px, 0) rotate(.42deg); }
+  75% { transform: translate3d(1.6px, 3px, 0) rotate(-.42deg); }
+}
+
+/* Gentle Zero-G float on Hero action buttons & lower Bento UI panels (pauses on hover/focus so sliders stay rock steady!) */
+.page-actions .button { animation: btn-float 6.4s ease-in-out infinite; will-change: transform; }
+.page-actions .button:nth-child(2) { animation-duration: 7.5s; animation-delay: -2.8s; }
+.page-actions .button:hover { animation-play-state: paused; }
+@keyframes btn-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.3deg); }
+  50% { transform: translate3d(0, -3.5px, 0) rotate(.35deg); }
+}
+
+.pv-featured { animation: panel-float-a 10.6s ease-in-out infinite; will-change: transform; }
+.pv-command { animation: panel-float-b 11.8s ease-in-out infinite -3.2s; will-change: transform; }
+.library-bento { animation: panel-float-wide 13.2s ease-in-out infinite -5.5s; will-change: transform; }
+.panel-card { animation: panel-float-a 10.8s ease-in-out infinite; will-change: transform; }
+.bento-two-col .panel-card:nth-child(2) { animation-name: panel-float-b; animation-duration: 12.1s; animation-delay: -4.1s; }
+
+.pv-featured:hover, .pv-featured:focus-within,
+.pv-command:hover, .pv-command:focus-within,
+.library-bento:hover, .library-bento:focus-within,
+.panel-card:hover, .panel-card:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes panel-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.12deg); }
+  45% { transform: translate3d(1.5px, -4.5px, 0) rotate(.16deg); }
+  78% { transform: translate3d(-1px, 2.5px, 0) rotate(-.1deg); }
+}
+@keyframes panel-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(.14deg); }
+  42% { transform: translate3d(-1.5px, -4px, 0) rotate(-.16deg); }
+  76% { transform: translate3d(1.2px, 3px, 0) rotate(.12deg); }
+}
+@keyframes panel-float-wide {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+
+/* Smooth Ken Burns preview motion on static image cards when hovered */
+.wp-card.is-image-previewing .wp-thumb-wrap img,
+.pv-image.is-image-previewing .pv-image-link img {
+  animation: ken-burns-hover 5.5s ease-in-out infinite alternate;
+}
+@keyframes ken-burns-hover {
+  0% { transform: scale(1.03) translate3d(0, 0, 0); }
+  100% { transform: scale(1.13) translate3d(-2%, -1.5%, 0); }
+}
 .pv-fact-primary {
   --ink-local: #eaf2ff;
   --muted-local: #ccdbf4;
