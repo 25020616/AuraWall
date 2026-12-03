@@ -58,7 +58,7 @@ namespace AuraWall.Shared
 
     public class AppConfig
     {
-        public string Language { get; set; } = "vi";
+        public string Language { get; set; } = "en";
         public bool StartWithWindows { get; set; } = false;
         public int TargetFps { get; set; } = 30;
         public string MonitorLayout { get; set; } = "PerMonitor"; // PerMonitor | Clone | Span
@@ -177,6 +177,7 @@ namespace AuraWall.Shared
 
         public void EnsureDefaults()
         {
+            if (string.IsNullOrWhiteSpace(Language)) Language = "en";
             if (GameMode == null) GameMode = new GameModeConfig();
             if (GameMode.CustomRules == null) GameMode.CustomRules = new List<AppRule>();
             if (Sharpen == null) Sharpen = new SharpenConfig();

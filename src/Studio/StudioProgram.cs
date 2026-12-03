@@ -362,7 +362,7 @@ namespace AuraWall.Studio
 
                     if (action == "pick_files")
                     {
-                        var picked = PickWallpaperFiles();
+                        var picked = PickWallpaperFiles(payload);
                         if (picked.Count > 0)
                         {
                             var ipcResp = await Task.Run(() => SendIpc("import_files", JsonUtil.Serialize(picked), 15000));
@@ -435,14 +435,17 @@ namespace AuraWall.Studio
                 }));
             }
 
-            private List<string> PickWallpaperFiles()
+            private List<string> PickWallpaperFiles(string lang)
             {
+                bool vi = string.Equals((lang ?? "").Trim(), "vi", StringComparison.OrdinalIgnoreCase);
                 var list = new List<string>();
                 using (var dlg = new OpenFileDialog())
                 {
-                    dlg.Title = "Chọn Video, Ảnh hoặc GIF cho AuraWall";
+                    dlg.Title = vi ? "Chọn Video, Ảnh hoặc GIF cho AuraWall" : "Select Video, Image, or GIF for AuraWall";
                     dlg.Multiselect = true;
-                    dlg.Filter = "Tất cả hình nền (*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi;*.gif;*.jpg;*.jpeg;*.png;*.bmp;*.webp)|*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi;*.gif;*.jpg;*.jpeg;*.png;*.bmp;*.webp|Video (*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi)|*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi|Ảnh & GIF (*.jpg;*.jpeg;*.png;*.bmp;*.webp;*.gif)|*.jpg;*.jpeg;*.png;*.bmp;*.webp;*.gif";
+                    dlg.Filter = vi
+                        ? "Tất cả hình nền (*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi;*.gif;*.jpg;*.jpeg;*.png;*.bmp;*.webp)|*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi;*.gif;*.jpg;*.jpeg;*.png;*.bmp;*.webp|Video (*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi)|*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi|Ảnh & GIF (*.jpg;*.jpeg;*.png;*.bmp;*.webp;*.gif)|*.jpg;*.jpeg;*.png;*.bmp;*.webp;*.gif"
+                        : "All Wallpapers (*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi;*.gif;*.jpg;*.jpeg;*.png;*.bmp;*.webp)|*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi;*.gif;*.jpg;*.jpeg;*.png;*.bmp;*.webp|Videos (*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi)|*.mp4;*.mkv;*.webm;*.mov;*.wmv;*.avi|Images & GIFs (*.jpg;*.jpeg;*.png;*.bmp;*.webp;*.gif)|*.jpg;*.jpeg;*.png;*.bmp;*.webp;*.gif";
                     if (dlg.ShowDialog(this) == DialogResult.OK)
                     {
                         list.AddRange(dlg.FileNames);

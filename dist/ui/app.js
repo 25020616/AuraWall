@@ -346,8 +346,186 @@
 
   let isDark = readPref("aurawall.theme", "dark") !== "light";
   let floatPaused = readPref("aurawall.floatPaused", "false") === "true";
+  let currentLang = "en";
 
   const I18N = {
+    en: {
+      workspace: "Workspace",
+      search_ph: "Search wallpapers, CAS <2K, Game Mode…",
+      btn_freeze: "Freeze",
+      btn_import: "Import Media",
+      btn_workshop: "Scan Steam Workshop",
+      btn_workshop_short: "Steam Workshop",
+      btn_next_full: "Next Wallpaper",
+      btn_trim: "Trim Engine RAM",
+      act_reattach: "Re-attach Desktop Layer",
+      act_cache: "Open Cache Folder",
+      act_quit: "Quit Engine Completely",
+      tip_freeze: "Freeze wallpaper to static image (0% GPU)",
+      tip_pause: "Pause / Resume",
+      tip_theme: "Toggle Dark / Light theme",
+      tip_status: "Click to trim Engine RAM",
+      tip_stk_freeze: "Click to freeze wallpaper to static image",
+      tip_stk_cas: "Open <2K CAS Sharpen settings",
+      tip_stk_ram: "Click to trim Engine RAM now",
+      nav_library: "Explore",
+      nav_sharpen: "Sharpen <2K",
+      nav_gamemode: "Game Mode",
+      nav_effects: "FX & Audio",
+      nav_system: "Displays & Schedule",
+      hero_eyebrow: "AURAWALL / DIRECT3D 11 ENGINE",
+      hero_title: "Live desktop",
+      hero_emphasis: "ultra-light & sharp?",
+      hero_desc: "Freezes video into a 0% GPU static image while gaming and resumes at the exact second. Auto-sharpens <2K videos & images in real time with AMD CAS.",
+      fact_ram_title: "Engine RAM",
+      fact_gpu_title: "GPU State",
+      fact_cas_title: "Auto-Sharpen <2K",
+      fact_lib_title: "Library & Power",
+      active_wall_label: "ACTIVE WALLPAPER",
+      btn_tune_cas: "Tune CAS Sharpen",
+      btn_upscale_2k: "✦ Upscale 2K",
+      quick_ctrl_label: "QUICK CONTROLS",
+      lbl_fillmode: "Fill Mode",
+      opt_fill_cover: "Cover (Fill Screen)",
+      opt_fill_contain: "Contain (Fit Frame)",
+      opt_fill_stretch: "Stretch",
+      opt_fill_center: "Center (Native 1:1)",
+      lbl_speed: "Playback Speed",
+      lbl_volume: "Video Volume",
+      lbl_mute: "Mute",
+      lbl_parallax: "Mouse 3D Parallax",
+      lbl_breathing: "Breathing Zoom (Living Photo)",
+      lib_eyebrow: "WALLPAPER LIBRARY",
+      filter_all: "All",
+      filter_fav: "Favorites",
+      filter_video: "Videos",
+      filter_image: "Images",
+      filter_below2k: "< 2K (CAS)",
+      lib_search_ph: "Filter wallpapers…",
+      sharpen_h1_a: "Auto-sharpen",
+      sharpen_h1_b: "below 2K",
+      sharpen_sub: "Automatically detects images & videos below 2560×1440 and enables GPU AMD CAS + Catmull-Rom Bicubic at 60 FPS — crisp edges without haloing or extra disk space.",
+      sh_p1_eye: "REAL-TIME GPU FILTER",
+      sh_p1_h2_a: "Configure",
+      sh_mode_lbl: "Auto-activation mode",
+      sh_mode_auto: "Auto enable below 2K (Recommended)",
+      sh_mode_always: "Always on for all images & videos",
+      sh_mode_off: "Disabled",
+      sh_thresh_lbl: "Resolution detection threshold",
+      sh_th_2k: "Below 2K QHD (2560 × 1440)",
+      sh_th_4k: "Below 4K UHD (3840 × 2160)",
+      sh_th_1080: "Below Full HD (1920 × 1080)",
+      sh_strength_lbl: "Sharpness (AMD FidelityFX CAS)",
+      sh_clarity_lbl: "Micro-Clarity Boost",
+      sh_bicubic_t: "Catmull-Rom Bicubic Upscaling",
+      sh_bicubic_d: "Eliminates blur when upscaling 720p / 1080p video",
+      sh_split_t: "Live Before/After Split Bar on Desktop",
+      sh_split_d: "Left: Raw original · Right: CAS 2K enhanced",
+      sh_splitpos_lbl: "Split divider position",
+      sh_p2_eye: "VISUAL COMPARISON",
+      sh_p2_h2_a: "Before &",
+      sh_p2_h2_b: "After CAS",
+      sh_p2_desc: "Drag the slider to compare sharpness, or permanently upscale below-2K images using the 16-Tap GPU Super-Res pipeline.",
+      sh_offline_eye: "IMAGES BELOW 2K IN LIBRARY (OFFLINE 16-TAP UPSCALE)",
+      gm_h1_a: "Gaming freeze",
+      gm_h1_b: "0% GPU static",
+      gm_sub: "Automatically snapshots the sharpened video frame to a static image and unloads Video Decoder + Direct3D 11 (~4–15 MB RAM, 0 MB VRAM). Resumes at the exact second when you leave the game.",
+      gm_test_freeze: "Test Freeze Now",
+      gm_p1_eye: "AUTOMATIC TRIGGERS",
+      gm_p1_h2_a: "Gaming &",
+      gm_p1_h2_b: "Power Saver",
+      gm_en_t: "Smart Game Mode",
+      gm_en_d: "Auto-detect DirectX Exclusive & Borderless Fullscreen games",
+      gm_zv_t: "Zero-VRAM Freeze (Video → Static Image in Games)",
+      gm_zv_d: "Frees 100% VRAM & video decoder while keeping a crisp frame",
+      gm_fs_t: "Detect Fullscreen & Borderless Games",
+      gm_fs_d: "DirectX Exclusive + windows covering 100% of display",
+      gm_max_t: "Also Freeze on Maximized Windows",
+      gm_max_d: "Maximum power & GPU savings while coding or browsing",
+      gm_bat_t: "Auto-Freeze on Laptop Battery",
+      gm_mute_t: "Mute Wallpaper When Other Apps Play Audio",
+      gm_mute_d: "Avoids clash while watching YouTube, listening to music, or on Discord",
+      gm_delay_lbl: "Resume grace delay after leaving game (anti Alt+Tab stutter)",
+      gm_batfps_lbl: "FPS cap on battery",
+      gm_p2_eye: "APPLICATION RULES",
+      gm_p2_h2_a: "Games &",
+      gm_p2_h2_b: "Whitelist",
+      gm_p2_desc: "Add a process name (.exe) to force static freeze, pause, mute, or ignore.",
+      gm_rule_ph: "e.g. VALORANT-Win64-Shipping",
+      rule_freeze: "Static Freeze (0% GPU)",
+      rule_pause: "Pause",
+      rule_mute: "Mute Only",
+      rule_ignore: "Ignore (Whitelist)",
+      btn_add: "Add",
+      fx_h1_a: "Visual FX &",
+      fx_h1_b: "Audio Visualizer",
+      fx_sub: "Turn any static image into a living scene: rain, snow, sakura petals, fireflies, real-time GPU color grading, and a 32-band desktop audio visualizer.",
+      fx_reset: "Reset Defaults",
+      fx_p1_eye: "REAL-TIME COLOR GRADING",
+      fx_p1_h2_a: "Lighting &",
+      fx_p1_h2_b: "Color",
+      fx_bright: "Brightness",
+      fx_contrast: "Contrast",
+      fx_sat: "Saturation",
+      fx_hue: "Hue Shift",
+      fx_blur: "Soft Blur",
+      fx_vignette: "Cinematic Vignette",
+      fx_p2_eye: "GPU PARTICLES & WASAPI AUDIO",
+      fx_p2_h2_a: "Weather &",
+      fx_p2_h2_b: "Audio Bars",
+      fx_part_lbl: "GPU particle overlay (works on images & videos)",
+      part_none: "None",
+      part_rain: "Rain Streaks",
+      part_snow: "Soft Snow",
+      part_embers: "Rising Embers",
+      part_fireflies: "Glowing Fireflies",
+      part_sakura: "Sakura Petals",
+      fx_part_int: "Particle density",
+      fx_audio_lbl: "Desktop Audio Visualizer (WASAPI Loopback 32-Band)",
+      viz_none: "Off",
+      viz_bars: "32-Band Spectrum Bars",
+      viz_pulse: "Bass Edge Glow Pulse",
+      viz_wave: "Neon Horizon Wave",
+      fx_audio_sens: "Audio sensitivity",
+      fx_clock_t: "Minimal Clock on Static Freeze Layer",
+      fx_clock_d: "Keeps updating time even while video is frozen at 0% GPU",
+      sys_h1_a: "Displays &",
+      sys_h1_b: "Auto Schedule",
+      sys_sub: "Full Windows 11 24H2/25H2 Raised Desktop support, independent multi-monitor setups, Morning / Afternoon / Evening / Night scheduling, and cool FPS caps.",
+      sys_p1_eye: "MULTI-DISPLAY & SYSTEM",
+      sys_p1_h2_a: "Display",
+      sys_p1_h2_b: "Layout",
+      sys_lang_lbl: "Interface Language",
+      sys_layout_lbl: "Multi-monitor mode",
+      mon_per: "Per-Monitor (Independent)",
+      mon_clone: "Clone (Same Wallpaper)",
+      mon_span: "Span Across Displays",
+      sys_fps_lbl: "Max FPS cap (30 FPS recommended for laptops)",
+      sys_start_t: "Start with Windows",
+      sys_start_d: "Launches only ultra-light AuraWallEngine in background, without Studio UI",
+      sys_reattach: "Re-attach Desktop",
+      sys_cache: "Cache Folder",
+      sys_p2_eye: "PLAYLIST & SCHEDULE",
+      sys_p2_h2_a: "Automatic",
+      sys_p2_h2_b: "Rotation",
+      pl_en_t: "Enable automatic wallpaper rotation",
+      pl_en_d: "Rotate by minute interval or Morning / Afternoon / Evening / Night",
+      pl_mode_lbl: "Schedule mode",
+      pl_mode_int: "Minute Interval (Playlist)",
+      pl_mode_tod: "Time of Day (Dynamic)",
+      pl_int_lbl: "Rotation interval (minutes)",
+      pl_shuffle: "Shuffle order",
+      pl_morn: "Morning (06:00 – 12:00)",
+      pl_aft: "Afternoon (12:00 – 18:00)",
+      pl_eve: "Evening (18:00 – 22:00)",
+      pl_night: "Night (22:00 – 06:00)",
+      footer_hint: "Close this window to free 100% UI RAM — Engine stays ultra-light in your System Tray",
+      pal_title: "Search & Quick Commands",
+      pal_ph: "Type wallpaper name, 'freeze', 'cas', 'workshop', 'theme'…",
+      pal_nav: "Navigate",
+      pal_run: "Run",
+      pal_close: "Close"
+    },
     vi: {
       workspace: "Workspace",
       search_ph: "Tìm hình nền, bật CAS <2K, Game Mode…",
@@ -360,6 +538,13 @@
       act_reattach: "Gắn lại lớp Desktop",
       act_cache: "Mở thư mục Cache",
       act_quit: "Tắt hoàn toàn Engine",
+      tip_freeze: "Đóng băng thành ảnh tĩnh (0% GPU)",
+      tip_pause: "Tạm dừng / Phát",
+      tip_theme: "Chuyển chế độ Sáng / Tối",
+      tip_status: "Bấm để dọn RAM Engine ngay",
+      tip_stk_freeze: "Click để đóng băng video thành ảnh tĩnh",
+      tip_stk_cas: "Mở cấu hình làm nét <2K CAS",
+      tip_stk_ram: "Click để dọn RAM Engine ngay",
       nav_library: "Khám phá",
       nav_sharpen: "Làm nét <2K",
       nav_gamemode: "Game Mode",
@@ -375,8 +560,13 @@
       fact_lib_title: "Thư viện & Pin",
       active_wall_label: "HÌNH NỀN ĐANG CHẠY",
       btn_tune_cas: "Chỉnh làm nét CAS",
+      btn_upscale_2k: "✦ Upscale ảnh 2K",
       quick_ctrl_label: "ĐIỀU KHIỂN NHANH",
       lbl_fillmode: "Chế độ hiển thị",
+      opt_fill_cover: "Cover (Lấp đầy màn hình)",
+      opt_fill_contain: "Contain (Giữ trọn khung)",
+      opt_fill_stretch: "Stretch (Kéo giãn)",
+      opt_fill_center: "Center (1:1 gốc)",
       lbl_speed: "Tốc độ phát",
       lbl_volume: "Âm lượng Video",
       lbl_mute: "Tắt tiếng",
@@ -385,58 +575,138 @@
       lib_eyebrow: "THƯ VIỆN HÌNH NỀN",
       filter_all: "Tất cả",
       filter_fav: "Yêu thích",
+      filter_video: "Video",
       filter_image: "Ảnh",
       filter_below2k: "< 2K (CAS)",
+      lib_search_ph: "Lọc nhanh hình nền…",
       sharpen_h1_a: "Tự làm sắc nét",
       sharpen_h1_b: "dưới 2K",
+      sharpen_sub: "Tự phát hiện ảnh & video dưới 2560×1440 rồi bật bộ lọc AMD CAS + Catmull-Rom Bicubic trực tiếp trên GPU ở 60 FPS — nét căng không viền trắng, không tốn ổ cứng.",
+      sh_p1_eye: "BỘ LỌC THỜI GIAN THỰC",
+      sh_p1_h2_a: "Cấu hình",
+      sh_mode_lbl: "Chế độ tự động kích hoạt",
+      sh_mode_auto: "Tự bật khi độ phân giải < 2K (Khuyên dùng)",
+      sh_mode_always: "Luôn bật cho mọi ảnh & video",
+      sh_mode_off: "Tắt làm nét",
+      sh_thresh_lbl: "Ngưỡng nhận diện độ phân giải",
+      sh_th_2k: "Dưới 2K QHD (2560 × 1440)",
+      sh_th_4k: "Dưới 4K UHD (3840 × 2160)",
+      sh_th_1080: "Dưới Full HD (1920 × 1080)",
+      sh_strength_lbl: "Độ sắc nét (AMD FidelityFX CAS)",
+      sh_clarity_lbl: "Tăng chi tiết vi mô (Micro-Clarity)",
+      sh_bicubic_t: "Nội suy sắc cạnh Catmull-Rom Bicubic",
+      sh_bicubic_d: "Loại bỏ độ nhòe khi phóng to video 720p / 1080p",
+      sh_split_t: "Thanh chia so sánh trực tiếp trên Desktop",
+      sh_split_d: "Trái: Hình gốc · Phải: Đã làm nét CAS 2K",
+      sh_splitpos_lbl: "Vị trí đường chia so sánh",
+      sh_p2_eye: "SO SÁNH TRỰC QUAN",
+      sh_p2_h2_a: "Trước &",
+      sh_p2_h2_b: "Sau CAS",
+      sh_p2_desc: "Kéo thanh trượt để so sánh độ sắc nét, hoặc nâng cấp vĩnh viễn ảnh dưới 2K bằng GPU 16-Tap Super-Res.",
+      sh_offline_eye: "ẢNH DƯỚI 2K TRONG THƯ VIỆN (OFFLINE 16-TAP UPSCALE)",
       gm_h1_a: "Vào game hóa",
-      gm_h1_b: "ảnh tĩnh 0% GPU"
-    },
-    en: {
-      workspace: "Workspace",
-      search_ph: "Search wallpapers, CAS <2K, Game Mode…",
-      btn_freeze: "Freeze",
-      btn_import: "Import Media",
-      btn_workshop: "Scan Steam Workshop",
-      btn_workshop_short: "Steam Workshop",
-      btn_next_full: "Next Wallpaper",
-      btn_trim: "Trim Engine RAM",
-      act_reattach: "Re-attach Desktop Layer",
-      act_cache: "Open Cache Folder",
-      act_quit: "Quit Engine Completely",
-      nav_library: "Explore",
-      nav_sharpen: "Sharpen <2K",
-      nav_gamemode: "Game Mode",
-      nav_effects: "FX & Audio",
-      nav_system: "Displays & Schedule",
-      hero_eyebrow: "AURAWALL / DIRECT3D 11 ENGINE",
-      hero_title: "Live desktop",
-      hero_emphasis: "ultra-light & sharp?",
-      hero_desc: "Freezes video to static 0% GPU image when gaming and resumes at the exact second. Auto-sharpens <2K media in real-time with AMD CAS.",
-      fact_ram_title: "Engine RAM",
-      fact_gpu_title: "GPU State",
-      fact_cas_title: "Auto-Sharpen <2K",
-      fact_lib_title: "Library & Power",
-      active_wall_label: "ACTIVE WALLPAPER",
-      btn_tune_cas: "Tune CAS Sharpen",
-      quick_ctrl_label: "QUICK CONTROLS",
-      lbl_fillmode: "Fill Mode",
-      lbl_speed: "Playback Speed",
-      lbl_volume: "Video Volume",
-      lbl_mute: "Mute",
-      lbl_parallax: "Mouse 3D Parallax",
-      lbl_breathing: "Breathing Zoom (Living Photo)",
-      lib_eyebrow: "WALLPAPER LIBRARY",
-      filter_all: "All",
-      filter_fav: "Favorites",
-      filter_image: "Images",
-      filter_below2k: "< 2K (CAS)",
-      sharpen_h1_a: "Auto-sharpen",
-      sharpen_h1_b: "below 2K",
-      gm_h1_a: "Gaming freeze",
-      gm_h1_b: "0% GPU static"
+      gm_h1_b: "ảnh tĩnh 0% GPU",
+      gm_sub: "Tự động chụp khung hình video sắc nét làm ảnh tĩnh rồi giải phóng toàn bộ Video Decoder + Direct3D 11 (~4–15 MB RAM, 0 MB VRAM). Thoát game tự phát lại đúng giây cũ.",
+      gm_test_freeze: "Thử đóng băng ngay",
+      gm_p1_eye: "TỰ ĐỘNG KÍCH HOẠT",
+      gm_p1_h2_a: "Game &",
+      gm_p1_h2_b: "Tiết kiệm Pin",
+      gm_en_t: "Bật Game Mode thông minh",
+      gm_en_d: "Tự nhận diện game DirectX / Borderless Fullscreen",
+      gm_zv_t: "Zero-VRAM Freeze (Video → Ảnh tĩnh khi vào game)",
+      gm_zv_d: "Giải phóng 100% VRAM & Decoder, giữ khung hình sắc nét",
+      gm_fs_t: "Nhận diện Fullscreen & Borderless Game",
+      gm_fs_d: "DirectX Exclusive + cửa sổ phủ kín 100% màn hình",
+      gm_max_t: "Đóng băng cả khi có cửa sổ Phóng to (Maximized)",
+      gm_max_d: "Tiết kiệm tối đa điện & GPU khi đang code / lướt web",
+      gm_bat_t: "Tự hóa Ảnh tĩnh khi rút sạc Laptop",
+      gm_mute_t: "Tự tắt tiếng hình nền khi app khác phát âm thanh",
+      gm_mute_d: "Không làm ồn khi xem YouTube, nghe nhạc hay gọi Discord",
+      gm_delay_lbl: "Độ trễ phát lại khi thoát game (chống giật Alt+Tab)",
+      gm_batfps_lbl: "Giới hạn FPS khi dùng Pin",
+      gm_p2_eye: "QUY TẮC ỨNG DỤNG",
+      gm_p2_h2_a: "Danh sách",
+      gm_p2_h2_b: "Game & Whitelist",
+      gm_p2_desc: "Thêm tên tiến trình (.exe) để ép đóng băng ảnh, tạm dừng, tắt tiếng hoặc bỏ qua.",
+      gm_rule_ph: "vd: VALORANT-Win64-Shipping",
+      rule_freeze: "Ảnh tĩnh (0% GPU)",
+      rule_pause: "Tạm dừng",
+      rule_mute: "Chỉ tắt tiếng",
+      rule_ignore: "Bỏ qua (Whitelist)",
+      btn_add: "Thêm",
+      fx_h1_a: "Hiệu ứng &",
+      fx_h1_b: "Sóng nhạc sống",
+      fx_sub: "Biến mọi ảnh tĩnh thành hình nền sống: hạt mưa, tuyết, hoa anh đào, đom đóm, chỉnh màu GPU thời gian thực và sóng nhạc 32-Band nhảy theo âm thanh desktop.",
+      fx_reset: "Khôi phục mặc định",
+      fx_p1_eye: "CHỈNH MÀU THỜI GIAN THỰC",
+      fx_p1_h2_a: "Ánh sáng &",
+      fx_p1_h2_b: "Màu sắc",
+      fx_bright: "Độ sáng (Brightness)",
+      fx_contrast: "Tương phản (Contrast)",
+      fx_sat: "Độ bão hòa (Saturation)",
+      fx_hue: "Xoay tông màu (Hue Shift)",
+      fx_blur: "Làm mờ nghệ thuật (Soft Blur)",
+      fx_vignette: "Viền điện ảnh (Vignette)",
+      fx_p2_eye: "HẠT GPU & WASAPI AUDIO",
+      fx_p2_h2_a: "Thời tiết &",
+      fx_p2_h2_b: "Sóng nhạc",
+      fx_part_lbl: "Lớp hạt chuyển động (cho cả ảnh tĩnh lẫn video)",
+      part_none: "Không dùng",
+      part_rain: "Mưa rơi (Rain Streaks)",
+      part_snow: "Tuyết rơi (Soft Snow)",
+      part_embers: "Tàn lửa bay lên (Embers)",
+      part_fireflies: "Đom đóm phát sáng (Fireflies)",
+      part_sakura: "Cánh hoa anh đào (Sakura)",
+      fx_part_int: "Mật độ hạt",
+      fx_audio_lbl: "Sóng nhạc Desktop (WASAPI Loopback 32-Band)",
+      viz_none: "Tắt sóng nhạc",
+      viz_bars: "Cột Spectrum 32-Band",
+      viz_pulse: "Hào quang viền đập theo Bass",
+      viz_wave: "Dải sóng Neon Horizon",
+      fx_audio_sens: "Độ nhạy sóng nhạc",
+      fx_clock_t: "Đồng hồ tối giản trên nền Ảnh tĩnh",
+      fx_clock_d: "Tự cập nhật giờ ngay cả khi video đã đóng băng 0% GPU",
+      sys_h1_a: "Màn hình &",
+      sys_h1_b: "Lịch tự động",
+      sys_sub: "Hỗ trợ Windows 11 24H2/25H2 Raised Desktop, nhiều màn hình độc lập, đổi hình nền theo giờ Sáng / Trưa / Chiều / Đêm và giới hạn FPS mát máy.",
+      sys_p1_eye: "ĐA MÀN HÌNH & HỆ THỐNG",
+      sys_p1_h2_a: "Bố cục",
+      sys_p1_h2_b: "Display",
+      sys_lang_lbl: "Ngôn ngữ giao diện",
+      sys_layout_lbl: "Chế độ đa màn hình",
+      mon_per: "Riêng biệt từng màn hình (Per-Monitor)",
+      mon_clone: "Nhân bản cùng hình nền (Clone)",
+      mon_span: "Trải dài xuyên màn hình (Span)",
+      sys_fps_lbl: "Giới hạn FPS tối đa (khuyên 30 FPS cho Laptop)",
+      sys_start_t: "Khởi động cùng Windows",
+      sys_start_d: "Chỉ chạy ngầm AuraWallEngine siêu nhẹ, không mở Studio",
+      sys_reattach: "Gắn lại Desktop",
+      sys_cache: "Thư mục Cache",
+      sys_p2_eye: "PLAYLIST & KHUNG GIỜ",
+      sys_p2_h2_a: "Đổi hình nền",
+      sys_p2_h2_b: "tự động",
+      pl_en_t: "Bật lịch tự động đổi hình nền",
+      pl_en_d: "Đổi theo chu kỳ phút hoặc theo Sáng / Trưa / Chiều / Đêm",
+      pl_mode_lbl: "Chế độ lập lịch",
+      pl_mode_int: "Chu kỳ theo phút (Playlist)",
+      pl_mode_tod: "Động theo khung giờ trong ngày",
+      pl_int_lbl: "Chu kỳ đổi (phút)",
+      pl_shuffle: "Phát ngẫu nhiên (Shuffle)",
+      pl_morn: "Buổi sáng (06:00 – 12:00)",
+      pl_aft: "Buổi trưa / chiều (12:00 – 18:00)",
+      pl_eve: "Chiều tối (18:00 – 22:00)",
+      pl_night: "Ban đêm (22:00 – 06:00)",
+      footer_hint: "Đóng cửa sổ này để giải phóng 100% RAM UI — Engine vẫn chạy ngầm siêu nhẹ",
+      pal_title: "Tìm kiếm & Lệnh nhanh",
+      pal_ph: "Gõ tên hình nền, 'freeze', 'cas', 'workshop', 'theme'…",
+      pal_nav: "Di chuyển",
+      pal_run: "Thực thi",
+      pal_close: "Đóng"
     }
   };
+
+  const isVi = () => currentLang === "vi";
+  const tr = (enText, viText) => (isVi() ? viText : enText);
 
   function bridgeCall(action, payloadObj) {
     return new Promise((resolve) => {
@@ -463,7 +733,7 @@
       if (!msg) return;
       if (msg.reqId === "__push_library_refresh") {
         loadFullState();
-        showToast("Đã nhập hình nền mới bằng kéo-thả!");
+        showToast(tr("Imported dropped wallpaper!", "Đã nhập hình nền mới bằng kéo-thả!"));
         return;
       }
       const fn = pending.get(msg.reqId);
@@ -486,8 +756,7 @@
     isDark = dark;
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     writePref("aurawall.theme", dark ? "dark" : "light");
-    const lang = state.config?.Language || "vi";
-    $("popThemeLabel").textContent = lang === "en"
+    $("popThemeLabel").textContent = !isVi()
       ? (dark ? "Switch to light theme" : "Switch to dark theme")
       : (dark ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Tối Navy");
     if (notifyHost) bridgeCall("set_window_theme", dark ? "dark" : "light");
@@ -497,8 +766,7 @@
     floatPaused = paused;
     document.documentElement.dataset.floatPaused = String(paused);
     writePref("aurawall.floatPaused", String(paused));
-    const lang = state.config?.Language || "vi";
-    $("popFloatLabel").textContent = lang === "en"
+    $("popFloatLabel").textContent = !isVi()
       ? (paused ? "Resume floating motion" : "Pause floating motion")
       : (paused ? "Bật lại hiệu ứng nổi" : "Tạm dừng hiệu ứng nổi");
   }
@@ -613,7 +881,7 @@
     const parsed = JSON.parse(res.data);
     state.config = parsed.config;
     state.telemetry = parsed.telemetry;
-    applyI18n(state.config.Language || "vi");
+    applyI18n(state.config.Language || "en");
     syncControlsFromConfig();
     renderLibrary();
     renderInspector();
@@ -650,19 +918,49 @@
   }
 
   function applyI18n(lang) {
-    const dict = I18N[lang] || I18N.vi;
-    $("popLangLabel").textContent = lang === "en" ? "Language: English" : "Ngôn ngữ: Tiếng Việt";
+    currentLang = lang === "vi" ? "vi" : "en";
+    const dict = I18N[currentLang] || I18N.en;
+    document.documentElement.lang = currentLang;
+    $("popLangLabel").textContent = currentLang === "en" ? "Language: English" : "Ngôn ngữ: Tiếng Việt";
+    $("btnLangEn")?.setAttribute("aria-pressed", String(currentLang === "en"));
+    $("btnLangVi")?.setAttribute("aria-pressed", String(currentLang === "vi"));
+    if ($("selLanguage")) $("selLanguage").value = currentLang;
     applyTheme(isDark, false);
     applyFloatPaused(floatPaused);
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
       if (dict[k]) el.textContent = dict[k];
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-placeholder");
+      if (dict[k]) el.setAttribute("placeholder", dict[k]);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-title");
+      if (dict[k]) el.setAttribute("title", dict[k]);
+    });
+    if (state.config) {
+      $("valPlInterval").textContent = `${state.config.Playlist.IntervalMinutes} ${tr("min", "phút")}`;
+      renderLibrary();
+      renderBelow2KList();
+      renderRules();
+      renderTelemetry();
+    }
     requestAnimationFrame(() => {
       const curTab = document.querySelector(`.nav-tab[data-tab="${activeTab}"]`);
       positionNavPill($("navSelectedPill"), curTab, true);
       positionFilterPill(true);
     });
+  }
+
+  function setLanguage(lang) {
+    const next = lang === "vi" ? "vi" : "en";
+    if (state.config) {
+      state.config.Language = next;
+      scheduleSaveConfig();
+    }
+    applyI18n(next);
+    showToast(next === "vi" ? "Đã chuyển sang Tiếng Việt" : "Switched to English");
   }
 
   function renderTelemetry() {
@@ -692,26 +990,28 @@
     // 4 KPI Bento Facts
     $("factRamVal").textContent = ramText;
     $("factRamNote").textContent = t.ZeroVramActive
-      ? "Zero-VRAM Freeze đang bật · 0 MB VRAM"
-      : "Click để dọn RAM · Đóng Studio = 0 MB UI";
+      ? tr("Zero-VRAM Freeze active · 0 MB VRAM", "Zero-VRAM Freeze đang bật · 0 MB VRAM")
+      : tr("Click to trim RAM · Close Studio = 0 MB UI", "Click để dọn RAM · Đóng Studio = 0 MB UI");
 
-    $("factGpuVal").textContent = t.ZeroVramActive ? "0% GPU" : (isPaused ? "Paused" : `${Math.round(t.CurrentFps || 0)} FPS`);
+    $("factGpuVal").textContent = t.ZeroVramActive ? "0% GPU" : (isPaused ? tr("Paused", "Tạm dừng") : `${Math.round(t.CurrentFps || 0)} FPS`);
     $("factGpuNote").textContent = t.ActiveReason
       ? t.ActiveReason
-      : (t.ZeroVramActive ? "Đã hóa ảnh tĩnh · Click để chạy lại" : "D3D11 DXVA · Click để đóng băng ảnh tĩnh");
+      : (t.ZeroVramActive
+        ? tr("Frozen to static image · Click to resume", "Đã hóa ảnh tĩnh · Click để chạy lại")
+        : tr("D3D11 DXVA · Click to freeze to static image", "D3D11 DXVA · Click để đóng băng ảnh tĩnh"));
 
     $("factCasVal").textContent = t.AutoSharpenActive
       ? `${Math.round((t.EffectiveSharpenStrength || 0) * 100)}% ON`
       : (state.config?.Sharpen?.Mode === "Off" ? "Off" : "Auto");
     $("factCasNote").textContent = t.NativeWidth && t.NativeHeight
-      ? `Nguồn ${t.NativeWidth}×${t.NativeHeight}${t.IsBelow2K ? " (<2K)" : " (≥2K)"}`
+      ? `${tr("Source", "Nguồn")} ${t.NativeWidth}×${t.NativeHeight}${t.IsBelow2K ? " (<2K)" : " (≥2K)"}`
       : "AMD FidelityFX CAS + Catmull-Rom";
 
     const libCount = state.config?.Library?.length || 0;
     $("factLibVal").textContent = String(libCount).padStart(2, "0");
     $("factLibNote").textContent = t.OnBattery
-      ? `Pin ${t.BatteryPercent}% · Kéo thả media vào đây`
-      : `Sạc AC (${t.BatteryPercent}%) · Kéo thả media vào đây`;
+      ? tr(`Battery ${t.BatteryPercent}% · Drag & drop media here`, `Pin ${t.BatteryPercent}% · Kéo thả media vào đây`)
+      : tr(`AC Power (${t.BatteryPercent}%) · Drag & drop media here`, `Sạc AC (${t.BatteryPercent}%) · Kéo thả media vào đây`);
 
     const badge = $("navCasBadge");
     badge.classList.toggle("active-glow", !!t.AutoSharpenActive);
@@ -729,8 +1029,8 @@
     }
 
     $("batteryStatusHint").textContent = t.OnBattery
-      ? `Đang chạy Pin (${t.BatteryPercent}%)`
-      : `Đang cắm sạc AC (${t.BatteryPercent}%)`;
+      ? tr(`On Battery (${t.BatteryPercent}%)`, `Đang chạy Pin (${t.BatteryPercent}%)`)
+      : tr(`Plugged in AC (${t.BatteryPercent}%)`, `Đang cắm sạc AC (${t.BatteryPercent}%)`);
 
     $("audioMeterFill").style.width = `${Math.min(100, Math.round((t.AudioLevel || 0) * 100))}%`;
     $("diagAttach").textContent = t.DesktopAttachMode || "--";
@@ -777,8 +1077,8 @@
             ${it.Upscaled2KPath ? `<span class="pill-mini pill-up">2K+ UP</span>` : ""}
           </div>
           <div class="wp-actions">
-            <button type="button" class="wp-act-btn ${it.Favorite ? "fav-on" : ""}" data-act="fav" title="Yêu thích">♥</button>
-            ${it.Source !== "Builtin" ? `<button type="button" class="wp-act-btn" data-act="del" title="Xóa">✕</button>` : ""}
+            <button type="button" class="wp-act-btn ${it.Favorite ? "fav-on" : ""}" data-act="fav" title="${tr("Favorite", "Yêu thích")}">♥</button>
+            ${it.Source !== "Builtin" ? `<button type="button" class="wp-act-btn" data-act="del" title="${tr("Remove", "Xóa")}">✕</button>` : ""}
           </div>
         </div>
         <div class="wp-info">
@@ -820,7 +1120,7 @@
     renderInspector();
     const r = await bridgeCall("select_wallpaper", { id });
     if (r.ok && r.data) { state.telemetry = JSON.parse(r.data); renderTelemetry(); }
-    showToast("Đã áp dụng: " + (title || id));
+    showToast(tr("Applied: ", "Đã áp dụng: ") + (title || id));
   }
 
   function renderInspector() {
@@ -869,7 +1169,7 @@
     if (!state.config) return;
     const imgs = (state.config.Library || []).filter((x) => x.Type === "Image" && isItemBelow2K(x));
     if (imgs.length === 0) {
-      box.innerHTML = `<div class="muted">Chưa có ảnh tĩnh dưới 2K. Thêm ảnh 720p/1080p để nâng cấp 2K/4K tại đây (Video dưới 2K được làm nét tự động trên GPU thời gian thực!).</div>`;
+      box.innerHTML = `<div class="muted">${tr("No static images below 2K yet. Import a 720p/1080p image to upscale to 2K/4K here (videos below 2K are sharpened automatically in real time on the GPU!).", "Chưa có ảnh tĩnh dưới 2K. Thêm ảnh 720p/1080p để nâng cấp 2K/4K tại đây (Video dưới 2K được làm nét tự động trên GPU thời gian thực!).")}</div>`;
       return;
     }
     box.innerHTML = "";
@@ -877,7 +1177,7 @@
       const row = document.createElement("div");
       row.className = "list-row";
       row.innerHTML = `
-        <div><strong>${escapeHtml(it.Title)}</strong><small>${it.NativeWidth}×${it.NativeHeight}${it.Upscaled2KPath ? " · Đã có bản 2K/4K" : ""}</small></div>
+        <div><strong>${escapeHtml(it.Title)}</strong><small>${it.NativeWidth}×${it.NativeHeight}${it.Upscaled2KPath ? tr(" · 2K/4K upscaled", " · Đã có bản 2K/4K") : ""}</small></div>
         <div class="toolbar">
           <button type="button" class="button button-primary" style="min-height:31px;padding:0 11px;" data-tier="2k">2K</button>
           <button type="button" class="button button-secondary" style="min-height:31px;padding:0 11px;" data-tier="4k">4K</button>
@@ -891,15 +1191,15 @@
   }
 
   async function runUpscale(id, tier) {
-    showToast(`Đang nâng cấp GPU 16-Tap + CAS lên ${tier.toUpperCase()}…`);
+    showToast(tr(`Upscaling with 16-Tap GPU + CAS to ${tier.toUpperCase()}…`, `Đang nâng cấp GPU 16-Tap + CAS lên ${tier.toUpperCase()}…`));
     const r = await bridgeCall("upscale_image", { id, tier });
     if (r.ok && r.data) {
       const parsed = JSON.parse(r.data);
       state.config.Library = parsed.library;
       renderLibrary(); renderInspector(); renderBelow2KList();
-      showToast(`Đã nâng cấp ${tier.toUpperCase()} sắc nét thành công!`);
+      showToast(tr(`Upscaled to crisp ${tier.toUpperCase()} successfully!`, `Đã nâng cấp ${tier.toUpperCase()} sắc nét thành công!`));
     } else {
-      showToast("Lỗi nâng cấp: " + (r.error || "Unknown"));
+      showToast(tr("Upscale error: ", "Lỗi nâng cấp: ") + (r.error || "Unknown"));
     }
   }
 
@@ -914,7 +1214,7 @@
         <div><strong>${escapeHtml(r.ProcessName)}</strong>${r.Note ? `<small>${escapeHtml(r.Note)}</small>` : ""}</div>
         <div class="toolbar">
           <span class="rule-tag ${r.Action === "Ignore" ? "ignore" : ""}">${escapeHtml(r.Action)}</span>
-          <button type="button" class="wp-act-btn" title="Xóa">✕</button>
+          <button type="button" class="wp-act-btn" title="${tr("Remove", "Xóa")}">✕</button>
         </div>
       `;
       row.querySelector("button").addEventListener("click", () => {
@@ -942,7 +1242,7 @@
         const wid = ev.target.value;
         state.config.MonitorAssignments[m.DeviceName] = wid;
         await bridgeCall("select_wallpaper", { id: wid, monitor: m.DeviceName });
-        showToast(`Đã gán cho ${m.FriendlyName}`);
+        showToast(tr(`Assigned to ${m.FriendlyName}`, `Đã gán cho ${m.FriendlyName}`));
       });
       box.appendChild(row);
     });
@@ -1001,11 +1301,12 @@
     $("rngBatFps").value = c.GameMode.BatteryFpsCap; $("valBatFps").textContent = c.GameMode.BatteryFpsCap + " FPS";
 
     $("selMonitorLayout").value = c.MonitorLayout || "PerMonitor";
+    if ($("selLanguage")) $("selLanguage").value = c.Language === "vi" ? "vi" : "en";
     $("rngTargetFps").value = c.TargetFps; $("valTargetFps").textContent = c.TargetFps + " FPS";
     $("chkStartup").checked = !!c.StartWithWindows;
     $("chkPlEnabled").checked = !!c.Playlist.Enabled;
     $("selPlMode").value = c.Playlist.Mode || "Interval";
-    $("rngPlInterval").value = c.Playlist.IntervalMinutes; $("valPlInterval").textContent = c.Playlist.IntervalMinutes + " phút";
+    $("rngPlInterval").value = c.Playlist.IntervalMinutes; $("valPlInterval").textContent = `${c.Playlist.IntervalMinutes} ${tr("min", "phút")}`;
     $("chkPlShuffle").checked = !!c.Playlist.Shuffle;
     togglePlBoxes();
   }
@@ -1021,14 +1322,15 @@
 
   function buildPaletteItems() {
     const actions = [
-      { title: "Đóng băng thành Ảnh tĩnh (0% GPU)", desc: "Bật / tắt Zero-VRAM Game Mode Freeze ngay", type: "Action", keys: "freeze game mode anh tinh gpu", run: () => toggleFreeze() },
-      { title: "Thêm Video / Ảnh vào thư viện", desc: "Mở hộp thoại chọn file media từ máy", type: "Action", keys: "import them video anh media", run: () => triggerImport() },
-      { title: "Quét Steam Wallpaper Engine Workshop", desc: "Tự tìm & nhập hình nền từ thư mục Steam 431960", type: "Action", keys: "steam workshop scan quet", run: () => triggerWorkshop() },
-      { title: "Mở cấu hình Làm nét <2K (AMD CAS)", desc: "Chỉnh độ sắc nét, Bicubic và thanh so sánh Desktop", type: "Tab", keys: "cas sharpen lam net 2k upscale", run: () => switchTab("sharpen") },
-      { title: "Mở Game Mode & Quy tắc ứng dụng", desc: "Quản lý danh sách game, pin laptop, whitelist", type: "Tab", keys: "game mode pin battery rules", run: () => switchTab("gamemode") },
-      { title: "Mở Hiệu ứng hạt & Sóng nhạc WASAPI", desc: "Mưa, tuyết, hoa anh đào, sóng nhạc 32-Band", type: "Tab", keys: "effect hieu ung audio mua tuyet sakura", run: () => switchTab("effects") },
-      { title: "Đổi giao diện Sáng / Tối Navy", desc: "Chuyển đổi giữa Navy Dark & Editorial Light", type: "Theme", keys: "theme sang toi dark light", run: () => { applyTheme(!isDark); showToast(isDark ? "Đã chuyển Navy Dark" : "Đã chuyển Editorial Light"); } },
-      { title: "Dọn RAM Engine ngay", desc: "Giải phóng bộ nhớ đệm không dùng", type: "Action", keys: "ram trim memory don ram", run: () => triggerTrimRam() }
+      { title: tr("Freeze to Static Image (0% GPU)", "Đóng băng thành Ảnh tĩnh (0% GPU)"), desc: tr("Toggle Zero-VRAM Game Mode Freeze immediately", "Bật / tắt Zero-VRAM Game Mode Freeze ngay"), type: "Action", keys: "freeze game mode anh tinh gpu", run: () => toggleFreeze() },
+      { title: tr("Import Video / Image to Library", "Thêm Video / Ảnh vào thư viện"), desc: tr("Open file picker to add local wallpapers", "Mở hộp thoại chọn file media từ máy"), type: "Action", keys: "import them video anh media", run: () => triggerImport() },
+      { title: tr("Scan Steam Wallpaper Engine Workshop", "Quét Steam Wallpaper Engine Workshop"), desc: tr("Auto-discover and import Steam Workshop 431960 items", "Tự tìm & nhập hình nền từ thư mục Steam 431960"), type: "Action", keys: "steam workshop scan quet", run: () => triggerWorkshop() },
+      { title: tr("Open Auto-Sharpen <2K (AMD CAS)", "Mở cấu hình Làm nét <2K (AMD CAS)"), desc: tr("Tune CAS strength, Bicubic upscaling & Desktop Split Compare", "Chỉnh độ sắc nét, Bicubic và thanh so sánh Desktop"), type: "Tab", keys: "cas sharpen lam net 2k upscale", run: () => switchTab("sharpen") },
+      { title: tr("Open Game Mode & App Rules", "Mở Game Mode & Quy tắc ứng dụng"), desc: tr("Manage game list, laptop battery freeze, and whitelist", "Quản lý danh sách game, pin laptop, whitelist"), type: "Tab", keys: "game mode pin battery rules", run: () => switchTab("gamemode") },
+      { title: tr("Open Visual FX & WASAPI Audio Visualizer", "Mở Hiệu ứng hạt & Sóng nhạc WASAPI"), desc: tr("Rain, snow, sakura petals, color grading & 32-band audio bars", "Mưa, tuyết, hoa anh đào, sóng nhạc 32-Band"), type: "Tab", keys: "effect hieu ung audio mua tuyet sakura", run: () => switchTab("effects") },
+      { title: tr("Toggle Dark / Light Theme", "Đổi giao diện Sáng / Tối Navy"), desc: tr("Switch between Navy Dark & Editorial Light", "Chuyển đổi giữa Navy Dark & Editorial Light"), type: "Theme", keys: "theme sang toi dark light", run: () => { applyTheme(!isDark); showToast(isDark ? tr("Switched to Navy Dark", "Đã chuyển Navy Dark") : tr("Switched to Editorial Light", "Đã chuyển Editorial Light")); } },
+      { title: tr("Switch Language (English / Tiếng Việt)", "Đổi ngôn ngữ (Tiếng Việt / English)"), desc: tr("Toggle interface language between English and Vietnamese", "Chuyển đổi giao diện giữa Tiếng Anh và Tiếng Việt"), type: "Action", keys: "language ngon ngu english vietnamese en vi", run: () => setLanguage(isVi() ? "en" : "vi") },
+      { title: tr("Trim Engine RAM Now", "Dọn RAM Engine ngay"), desc: tr("Release unused working-set memory", "Giải phóng bộ nhớ đệm không dùng"), type: "Action", keys: "ram trim memory don ram", run: () => triggerTrimRam() }
     ];
     const walls = (state.config?.Library || []).map((w) => ({
       title: w.Title || w.Id,
@@ -1050,7 +1352,7 @@
     const list = $("paletteResults");
     list.innerHTML = "";
     if (!paletteMatches.length) {
-      list.innerHTML = `<div class="muted" style="padding:14px 6px;">Không tìm thấy kết quả phù hợp.</div>`;
+      list.innerHTML = `<div class="muted" style="padding:14px 6px;">${tr("No matching results found.", "Không tìm thấy kết quả phù hợp.")}</div>`;
       return;
     }
     paletteMatches.forEach((it, i) => {
@@ -1091,20 +1393,22 @@
 
   // Reusable Actions
   async function triggerImport() {
-    const r = await bridgeCall("pick_files");
+    const r = await bridgeCall("pick_files", currentLang);
     if (r.ok && r.data && !r.data.includes("cancelled")) {
       await loadFullState();
-      showToast("Đã thêm hình nền vào thư viện!");
+      showToast(tr("Added media to wallpaper library!", "Đã thêm hình nền vào thư viện!"));
     }
   }
   async function triggerWorkshop() {
-    showToast("Đang quét Steam Wallpaper Engine Workshop…");
+    showToast(tr("Scanning Steam Wallpaper Engine Workshop…", "Đang quét Steam Wallpaper Engine Workshop…"));
     const r = await bridgeCall("scan_workshop");
     if (r.ok && r.data) {
       const d = JSON.parse(r.data);
       state.config.Library = d.library;
       renderLibrary(); renderBelow2KList();
-      showToast(d.importedCount > 0 ? `Đã nhập ${d.importedCount} hình nền Workshop!` : "Không tìm thấy mục Workshop mới.");
+      showToast(d.importedCount > 0
+        ? tr(`Imported ${d.importedCount} Workshop wallpaper(s)!`, `Đã nhập ${d.importedCount} hình nền Workshop!`)
+        : tr("No new Workshop items found.", "Không tìm thấy mục Workshop mới."));
     }
   }
   async function toggleFreeze() {
@@ -1113,7 +1417,11 @@
   }
   async function triggerTrimRam() {
     const r = await bridgeCall("trim_memory");
-    if (r.ok && r.data) { state.telemetry = JSON.parse(r.data); renderTelemetry(); showToast("Đã tối ưu bộ nhớ RAM Engine!"); }
+    if (r.ok && r.data) {
+      state.telemetry = JSON.parse(r.data);
+      renderTelemetry();
+      showToast(tr("Engine RAM trimmed!", "Đã tối ưu bộ nhớ RAM Engine!"));
+    }
   }
 
   function escapeHtml(s) {
@@ -1157,18 +1465,18 @@
     });
 
     $("popWorkshop").addEventListener("click", () => { closePopover(); triggerWorkshop(); });
-    $("popReattach").addEventListener("click", async () => { closePopover(); await bridgeCall("reattach_desktop"); showToast("Đã gắn lại lớp Desktop!"); });
+    $("popReattach").addEventListener("click", async () => { closePopover(); await bridgeCall("reattach_desktop"); showToast(tr("Desktop layer re-attached!", "Đã gắn lại lớp Desktop!")); });
     $("popTrimRam").addEventListener("click", () => { closePopover(); triggerTrimRam(); });
     $("popOpenData").addEventListener("click", () => { closePopover(); bridgeCall("open_cache_folder"); });
     $("popTheme").addEventListener("click", () => { closePopover(); applyTheme(!isDark); });
     $("popFloatToggle").addEventListener("click", () => { closePopover(); applyFloatPaused(!floatPaused); });
     $("popLang").addEventListener("click", () => {
       closePopover();
-      if (!state.config) return;
-      state.config.Language = state.config.Language === "en" ? "vi" : "en";
-      applyI18n(state.config.Language);
-      scheduleSaveConfig();
+      setLanguage(isVi() ? "en" : "vi");
     });
+    $("btnLangEn")?.addEventListener("click", () => setLanguage("en"));
+    $("btnLangVi")?.addEventListener("click", () => setLanguage("vi"));
+    $("selLanguage")?.addEventListener("change", (e) => setLanguage(e.target.value));
     $("popQuitAll").addEventListener("click", () => bridgeCall("quit_all"));
 
     // Header & Hero Quick Actions
@@ -1332,7 +1640,7 @@
     $("btnResetFx").addEventListener("click", () => {
       Object.assign(state.config.Visual, { Brightness: 1.0, Contrast: 1.0, Saturation: 1.0, HueShift: 0.0, Blur: 0.0, Vignette: 0.08, ParticleType: "None", AudioVisualizer: "None" });
       syncControlsFromConfig(); scheduleSaveConfig();
-      showToast("Đã khôi phục hiệu ứng mặc định.");
+      showToast(tr("Visual effects reset to defaults.", "Đã khôi phục hiệu ứng mặc định."));
     });
 
     // System & Playlist
@@ -1341,20 +1649,21 @@
     bindCheck("chkStartup", (v) => state.config.StartWithWindows = v);
     bindCheck("chkPlEnabled", (v) => state.config.Playlist.Enabled = v);
     $("selPlMode").addEventListener("change", (e) => { state.config.Playlist.Mode = e.target.value; togglePlBoxes(); scheduleSaveConfig(); });
-    bindRange("rngPlInterval", (v) => state.config.Playlist.IntervalMinutes = Math.round(v), "valPlInterval", (v) => Math.round(v) + " phút");
+    bindRange("rngPlInterval", (v) => state.config.Playlist.IntervalMinutes = Math.round(v), "valPlInterval", (v) => `${Math.round(v)} ${tr("min", "phút")}`);
     bindCheck("chkPlShuffle", (v) => state.config.Playlist.Shuffle = v);
     bindSel("selMorning", (v) => state.config.Playlist.MorningId = v);
     bindSel("selAfternoon", (v) => state.config.Playlist.AfternoonId = v);
     bindSel("selEvening", (v) => state.config.Playlist.EveningId = v);
     bindSel("selNight", (v) => state.config.Playlist.NightId = v);
 
-    $("btnReattach").addEventListener("click", async () => { await bridgeCall("reattach_desktop"); showToast("Đã gắn lại lớp Desktop!"); });
+    $("btnReattach").addEventListener("click", async () => { await bridgeCall("reattach_desktop"); showToast(tr("Desktop layer re-attached!", "Đã gắn lại lớp Desktop!")); });
     $("btnOpenData").addEventListener("click", () => bridgeCall("open_cache_folder"));
     $("btnQuitAll").addEventListener("click", () => bridgeCall("quit_all"));
 
     wireStickerParallax();
   }
 
+  applyI18n("en");
   applyTheme(isDark, true);
   applyFloatPaused(floatPaused);
   wireEvents();

@@ -158,6 +158,42 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .button-icon { width: 38px; min-width: 38px; padding: 0; border-radius: 50%; background: var(--subtle); border-color: var(--line); }
 .button-icon.is-active { background: #213454; color: #b6d5ff; border-color: #9ebeff55; }
 
+/* Segmented EN | VI Language Switcher Pill */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  height: 38px;
+}
+.lang-btn {
+  height: 30px;
+  min-width: 32px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .74rem;
+  font-weight: 780;
+  letter-spacing: .03em;
+  transition: background-color .2s var(--ease), color .2s, transform .2s var(--spring), box-shadow .2s;
+}
+.lang-btn:hover { color: var(--ink); }
+.lang-btn:active { transform: scale(.93); }
+.lang-btn[aria-pressed="true"] {
+  background: #213454;
+  color: #ffffff;
+  box-shadow: 0 2px 8px #02061238;
+}
+:root[data-theme="light"] .lang-btn[aria-pressed="true"] {
+  background: #172235;
+  color: #ffffff;
+}
+
 .button-primary {
   isolation: isolate;
   overflow: hidden;
@@ -204,8 +240,8 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr) minmax(200px, 380px) minmax(max-content, 1fr);
-  column-gap: 14px;
+  grid-template-columns: minmax(max-content, 1fr) minmax(160px, 340px) minmax(max-content, 1fr);
+  column-gap: 12px;
   align-items: center;
   padding: 10px 14px;
 }
@@ -587,6 +623,10 @@ button.sticker:active {
   border-color: #8bb8ff88;
   background: linear-gradient(135deg, #213a66, #182b4c);
   color: #eef5ff !important;
+  transition: none;
+}
+.sticker.is-lit > span { color: #eef5ff !important; }
+.sticker.is-lit .stk-ico { color: #a9c8ff !important; background: #a9c8ff28 !important; }
 }
 .sticker.is-lit .stk-ico {
   background: #ffffff22;

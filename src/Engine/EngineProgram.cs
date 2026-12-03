@@ -40,7 +40,7 @@ namespace AuraWall.Engine
         private static IpcServer s_ipc;
         private static NotifyIcon s_tray;
         private static ContextMenuStrip s_trayMenu;
-        private static ToolStripMenuItem s_miStatus, s_miPause, s_miFreeze, s_miSharpen, s_miGameMode;
+        private static ToolStripMenuItem s_miStatus, s_miOpen, s_miPause, s_miFreeze, s_miNext, s_miSharpen, s_miGameMode, s_miReattach, s_miExit;
 
         private static volatile bool s_running = true;
         private static volatile bool s_manualPause;
@@ -649,6 +649,7 @@ namespace AuraWall.Engine
                         }
                         if (layoutChanged) s_pendingLayoutRebuild = true;
                         else if (wallpaperChanged) s_pendingReloadWallpapers = true;
+                        try { if (s_hiddenForm != null && s_hiddenForm.IsHandleCreated) s_hiddenForm.BeginInvoke(new Action(ApplyTrayLanguage)); } catch { }
                         return new IpcResponse { Ok = true, Data = JsonUtil.Serialize(BuildTelemetry()) };
                     }
 
@@ -787,31 +788,33 @@ namespace AuraWall.Engine
         {
             s_trayMenu = new ContextMenuStrip();
             s_miStatus = new ToolStripMenuItem("AuraWall • Live") { Enabled = false };
-            var miOpen = new ToolStripMenuItem("Mở AuraWall Studio / Open Studio", null, (s, e) => LaunchStudioProcess()) { Font = new Font("Segoe UI", 9f, FontStyle.Bold) };
-            s_miFreeze = new ToolStripMenuItem("Đóng băng thành ảnh (0% GPU) / Freeze to Image", null, (s, e) => s_manualFreeze = !s_manualFreeze);
-            s_miPause = new ToolStripMenuItem("Tạm dừng / Pause", null, (s, e) => s_manualPause = !s_manualPause);
-            var miNext = new ToolStripMenuItem("Hình nền tiếp theo / Next Wallpaper", null, (s, e) => SwitchNextWallpaper());
-            s_miSharpen = new ToolStripMenuItem("Tự động làm nét (<2K CAS) / Auto-Sharpen", null, (s, e) =>
+            s_miOpen = new ToolStripMenuItem("Open AuraWall Studio", null, (s, e) => LaunchStudioProcess()) { Font = new Font("Segoe UI", 9f, FontStyle.Bold) };
+            s_miFreeze = new ToolStripMenuItem("Freeze to Static Image (0% GPU)", null, (s, e) => s_manualFreeze = !s_manualFreeze);
+            s_miPause = new ToolStripMenuItem("Pause", null, (s, e) => s_manualPause = !s_manualPause);
+            s_miNext = new ToolStripMenuItem("Next Wallpaper", null, (s, e) => SwitchNextWallpaper());
+            s_miSharpen = new ToolStripMenuItem("Auto-Sharpen (<2K CAS)", null, (s, e) =>
             {
                 s_config.Sharpen.Mode = s_config.Sharpen.Mode == "Off" ? "AutoBelow2K" : "Off";
                 LibraryManager.SaveConfig(s_config);
             });
-            s_miGameMode = new ToolStripMenuItem("Chế độ Game Mode / Auto Game Mode", null, (s, e) =>
+            s_miGameMode = new ToolStripMenuItem("Auto Game Mode", null, (s, e) =>
             {
                 s_config.GameMode.Enabled = !s_config.GameMode.Enabled;
                 LibraryManager.SaveConfig(s_config);
             });
-            var miReattach = new ToolStripMenuItem("Gắn lại lớp Desktop / Re-attach Layer", null, (s, e) => s_pendingReattach = true);
-            var miExit = new ToolStripMenuItem("Thoát AuraWall / Exit", null, (s, e) => { s_running = false; Application.Exit(); });
+            s_miReattach = new ToolStripMenuItem("Re-attach Desktop Layer", null, (s, e) => s_pendingReattach = true);
+            s_miExit = new ToolStripMenuItem("Exit AuraWall", null, (s, e) => { s_running = false; Application.Exit(); });
 
             s_trayMenu.Items.AddRange(new ToolStripItem[]
             {
                 s_miStatus, new ToolStripSeparator(),
-                miOpen, new ToolStripSeparator(),
-                s_miFreeze, s_miPause, miNext, new ToolStripSeparator(),
-                s_miSharpen, s_miGameMode, miReattach, new ToolStripSeparator(),
-                miExit
+                s_miOpen, new ToolStripSeparator(),
+                s_miFreeze, s_miPause, s_miNext, new ToolStripSeparator(),
+                s_miSharpen, s_miGameMode, s_miReattach, new ToolStripSeparator(),
+                s_miExit
             });
+
+            ApplyTrayLanguage();
 
             s_tray = new NotifyIcon
             {
@@ -821,6 +824,20 @@ namespace AuraWall.Engine
                 Visible = true
             };
             s_tray.DoubleClick += (s, e) => LaunchStudioProcess();
+        }
+
+        private static void ApplyTrayLanguage()
+        {
+            if (s_miOpen == null) return;
+            bool vi = string.Equals(s_config?.Language, "vi", StringComparison.OrdinalIgnoreCase);
+            s_miOpen.Text = vi ? "Mở AuraWall Studio" : "Open AuraWall Studio";
+            s_miFreeze.Text = vi ? "Đóng băng thành ảnh (0% GPU)" : "Freeze to Static Image (0% GPU)";
+            s_miPause.Text = vi ? "Tạm dừng" : "Pause";
+            s_miNext.Text = vi ? "Hình nền tiếp theo" : "Next Wallpaper";
+            s_miSharpen.Text = vi ? "Tự động làm nét (<2K CAS)" : "Auto-Sharpen (<2K CAS)";
+            s_miGameMode.Text = vi ? "Chế độ Game Mode tự động" : "Auto Game Mode";
+            s_miReattach.Text = vi ? "Gắn lại lớp Desktop" : "Re-attach Desktop Layer";
+            s_miExit.Text = vi ? "Thoát AuraWall" : "Exit AuraWall";
         }
 
         private static void UpdateTrayStatusUi()
