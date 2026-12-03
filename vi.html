@@ -13,9 +13,9 @@
   <meta property="og:description" content="Ăn ~13 MB RAM, vào game hóa ảnh tĩnh 0% GPU, tự làm nét video/ảnh dưới 2K bằng AMD CAS và preview video khi di chuột.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aurawallpaper.giahuydevtrai.online/vi.html">
-  <meta property="og:image" content="https://aurawallpaper.giahuydevtrai.online/assets/aurawall-dark.jpg">
+  <meta property="og:image" content="https://aurawallpaper.giahuydevtrai.online/assets/aurawall-dark.jpg?v=4">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="wrap chrome">
@@ -50,7 +50,7 @@
         <a href="#download">Tải xuống</a>
         <a href="#faq">Hỏi đáp</a>
       </nav>
-      <span class="status-pill"><span class="dot"></span>Windows 11 24H2 / 10 x64 · Bản Portable 483 KB</span>
+      <span class="status-pill"><span class="dot"></span>Windows 11 24H2 / 10 x64 · Bản Portable 494 KB</span>
     </div>
   </header>
 
@@ -68,7 +68,7 @@
             <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Tải cho Windows x64</a>
             <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">Xem mã nguồn GitHub ↗</a>
           </div>
-          <p class="build-meta">Bản Portable ZIP · 483 KB · Build 02/12/2026 · Mã nguồn mở MIT</p>
+          <p class="build-meta">Bản Portable ZIP · 494 KB · Tiếng Anh (Mặc định) &amp; Tiếng Việt · Mã nguồn mở MIT</p>
         </div>
 
         <div class="sticker-cloud" aria-hidden="true">
@@ -99,7 +99,7 @@
       </article>
       <article class="bento fact">
         <span class="fact-label">Dung lượng gói</span>
-        <strong class="fact-val">483 KB</strong>
+        <strong class="fact-val">494 KB</strong>
         <span class="fact-note">Không cần cài đặt · Không Electron · Giải mã phần cứng DXVA</span>
       </article>
     </section>
@@ -110,7 +110,7 @@
         <button type="button" class="button button-secondary" id="btnShotMode">Đổi ảnh xem Sáng / Tối</button>
       </div>
       <div class="shot-frame" id="shotFrame">
-        <img id="heroShotImg" src="assets/aurawall-dark.jpg" width="1100" height="800" alt="Giao diện AuraWall Studio đang chạy thực tế chỉ 13.1 MB RAM">
+        <img id="heroShotImg" src="assets/aurawall-dark.jpg?v=4" width="1100" height="800" alt="Giao diện AuraWall Studio đang chạy thực tế chỉ 13.1 MB RAM">
         <span class="zoom-pill">Bấm để phóng to</span>
       </div>
     </section>
@@ -160,9 +160,10 @@
       <div class="two-col">
         <div class="bento panel">
           <dl class="spec-dl">
-            <div><dt>Phiên bản</dt><dd>02/12/2026 (build-2026.12.02)</dd></div>
-            <div><dt>Định dạng</dt><dd>Portable Windows x64 ZIP (483 KB)</dd></div>
-            <div><dt>Tiến trình nền</dt><dd>AuraWallEngine.exe (281 KB)</dd></div>
+            <div><dt>Phiên bản</dt><dd>03/12/2026 (build-2026.12.02)</dd></div>
+            <div><dt>Định dạng</dt><dd>Portable Windows x64 ZIP (494 KB)</dd></div>
+            <div><dt>Tiến trình nền</dt><dd>AuraWallEngine.exe (282 KB)</dd></div>
+            <div><dt>Ngôn ngữ</dt><dd>English (Mặc định) &amp; Tiếng Việt</dd></div>
             <div><dt>Giấy phép</dt><dd>MIT Open Source</dd></div>
           </dl>
           <div class="hero-actions">
@@ -176,7 +177,7 @@
               <span>SHA-256 · AuraWall-Windows-x64.zip</span>
               <button type="button" class="button button-secondary" style="min-height:28px;padding:0 10px;font-size:.73rem;" id="btnCopySha">Sao chép</button>
             </div>
-            <code class="checksum-code" id="shaCode">023F5AF3A574838931773970CC26E4D1AC8A43C07A4655A733DE14D3DCB646B7</code>
+            <code class="checksum-code" id="shaCode">9B9F8C6034A3304996658BE715B77F455CAE3CCDD418048BA51006B8A945DD94</code>
           </div>
           <p class="build-meta" style="margin:0;">Kiểm tra toàn vẹn bằng <code>Get-FileHash AuraWall-Windows-x64.zip</code>. Toàn bộ mã nguồn C# &amp; HLSL mở trên GitHub.</p>
         </div>
@@ -208,10 +209,10 @@
         <strong>AuraWall Studio Preview</strong>
         <button type="button" class="button button-icon" id="btnCloseModal">✕</button>
       </div>
-      <img id="zoomModalImg" src="assets/aurawall-dark.jpg" alt="AuraWall Studio full screenshot">
+      <img id="zoomModalImg" src="assets/aurawall-dark.jpg?v=4" alt="AuraWall Studio full screenshot">
     </div>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="site.js"></script>
+  <script src="site.js?v=4"></script>
 </body>
 </html>

@@ -8,9 +8,9 @@
     document.documentElement.dataset.theme = d ? "dark" : "light";
     localStorage.setItem("aurawall.site.theme", d ? "dark" : "light");
     const img = $("heroShotImg");
-    if (img) img.src = d ? "assets/aurawall-dark.jpg" : "assets/aurawall-light.jpg";
+    if (img) img.src = d ? "assets/aurawall-dark.jpg?v=4" : "assets/aurawall-light.jpg?v=4";
     const z = $("zoomModalImg");
-    if (z) z.src = d ? "assets/aurawall-dark.jpg" : "assets/aurawall-light.jpg";
+    if (z) z.src = d ? "assets/aurawall-dark.jpg?v=4" : "assets/aurawall-light.jpg?v=4";
   };
   applyTheme(dark);
   $("btnTheme")?.addEventListener("click", () => applyTheme(!dark));
