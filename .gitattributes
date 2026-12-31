@@ -1,0 +1,11 @@
+# Enforce LF line endings for web assets so SRI SHA-384 hashes match GitHub Pages byte-for-byte
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+*.xml text eol=lf

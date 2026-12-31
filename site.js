@@ -1,4 +1,14 @@
+'use strict';
 (() => {
+  if (window.self !== window.top && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
+    let crossOrigin = true;
+    try { crossOrigin = window.top.location.origin !== window.location.origin; } catch { crossOrigin = true; }
+    if (crossOrigin) {
+      document.documentElement.style.display = 'none';
+      try { window.top.location.replace(window.location.href); } catch {}
+      return;
+    }
+  }
   const $ = (id) => document.getElementById(id);
 
   // Theme toggle

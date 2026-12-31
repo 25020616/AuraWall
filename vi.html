@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0e18">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
   <title>AuraWall — Ứng dụng Hình Nền Động Siêu Nhẹ Direct3D 11 cho Windows</title>
   <meta name="description" content="Ứng dụng hình nền động Windows phong cách Wallpaper Engine do Gia Huy phát triển: ~13 MB RAM, vào game tự hóa ảnh tĩnh 0% GPU, tự làm sắc nét ảnh/video dưới 2K bằng AMD CAS, di chuột để preview video.">
   <link rel="canonical" href="https://aurawallpaper.giahuydevtrai.online/vi.html">
@@ -15,7 +17,7 @@
   <meta property="og:url" content="https://aurawallpaper.giahuydevtrai.online/vi.html">
   <meta property="og:image" content="https://aurawallpaper.giahuydevtrai.online/assets/aurawall-dark.jpg?v=4">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" crossorigin="anonymous" integrity="sha384-gHEE3A9XS1z/ADQeD4nuoPSWIqzI/R1ncz0UIUgoGFU0jNrob32gp9Pls0rkQYdQ" href="style.css?v=4">
 </head>
 <body>
   <header class="wrap chrome">
@@ -36,7 +38,7 @@
           <a href="vi.html" aria-current="page">VI</a>
         </nav>
         <button type="button" class="button button-icon" id="btnTheme" title="Đổi Sáng / Tối">◐</button>
-        <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">GitHub</a>
+        <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Tải bản ZIP</a>
       </div>
     </div>
@@ -66,7 +68,7 @@
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Tải cho Windows x64</a>
-            <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">Xem mã nguồn GitHub ↗</a>
+            <a class="button button-secondary" href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener noreferrer">Xem mã nguồn GitHub ↗</a>
           </div>
           <p class="build-meta">Bản Portable ZIP · 494 KB · Tiếng Anh (Mặc định) &amp; Tiếng Việt · Mã nguồn mở MIT</p>
         </div>
@@ -168,7 +170,7 @@
           </dl>
           <div class="hero-actions">
             <a class="button button-primary" href="https://github.com/25020616/AuraWall/releases/download/build-2026.12.02/AuraWall-Windows-x64.zip" download>Tải AuraWall-Windows-x64.zip</a>
-            <a class="button button-secondary" href="https://github.com/25020616/AuraWall/releases/tag/build-2026.12.02" target="_blank" rel="noopener">Chi tiết bản phát hành ↗</a>
+            <a class="button button-secondary" href="https://github.com/25020616/AuraWall/releases/tag/build-2026.12.02" target="_blank" rel="noopener noreferrer">Chi tiết bản phát hành ↗</a>
           </div>
         </div>
         <div class="bento panel">
@@ -198,7 +200,7 @@
     <span>© 2026 <strong>Nguyễn Gia Huy</strong> · AuraWall</span>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <a href="https://giahuydevtrai.online/">giahuydevtrai.online ↗</a>
-      <a href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/25020616/AuraWall" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="./">English</a>
     </div>
   </footer>
@@ -213,6 +215,6 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="site.js?v=4"></script>
+  <script crossorigin="anonymous" integrity="sha384-wYn5lzojFxu7t4Y3yYdT31+MmJwCmlfbnqJhDUmsujvvQI1AU6rBBcIkAtHSQcRa" src="site.js?v=4"></script>
 </body>
 </html>
